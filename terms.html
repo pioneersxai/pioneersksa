@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<!--
+═══════════════════════════════════════════════════════════════════════════════
+  TERMS.HTML — v2 FINAL (Legal Terms · Saudi Law · SCCA/Jeddah)
+  شركة رواد الحلول المتقدمة الطبية · pioneersksa.com
+  Last update: 24 April 2026
+
+  ★ WHAT CHANGED FROM v1 — 10 إصلاح (3 حرج + 7 تحسيني):
+
+  🔴 حرجة:
+    1. [SEO]      FAQ Schema ↔ HTML mismatch — إضافة FAQ section مرئي (3 أسئلة)
+                  ⚠ كان: Schema فيه 3 أسئلة لكن HTML خالٍ → Google warning
+    2. [SEO]      Organization Schema موسّع — address, email, telephone, founder, @id
+    3. [SEO]      Breadcrumb Position 2 — إضافة item URL (للـRich Results)
+
+  🟡 تحسيني:
+    4. [UX]       Mobile Sticky CTA (Legal + WA) — اتساق مع باقي v2
+    5. [DEV]      Role tags (FOR-DEV, FOR-CONTENT, FOR-SEO)
+    6. [DEV]      Changelog header comment (هذا!)
+    7. [SEO]      Internal links موسّعة (+/about.html, + Footer links)
+    8. [CONV]     Contact Card — إضافة tel: link للهاتف
+    9. [SEO]      Schema types 4 → 6 (إضافة Person + LocalBusiness)
+   10. [SEO]      dateModified محدّث → 2026-04-24
+
+  ✅ موجود في v1 أصلاً (ممتاز — لا يحتاج إصلاح):
+     - 14 قسم قانوني كامل (definitions → general provisions)
+     - Hero + Breadcrumb + Summary + TOC
+     - SCCA / محاكم جدة للنزاعات
+     - MOH + CCHI + CBAHI + SFDA + SDAIA mentions
+     - PDPL مع SDAIA
+     - Vision 2030 mention
+     - Saudi Law compliance throughout
+     - Force Majeure section
+     - 5-year confidentiality
+     - Termination clauses (30/60/14 days)
+     - Skip-link للـa11y
+     - aria-labelledby على كل section
+     - Saudization compliance
+     - Nothing "مضمون" or "الأفضل" (MOH-safe ✓)
+
+  ⚠️ PENDING (قرارات قبل النشر):
+     - مراجعة قانونية سعودية متخصصة قبل النشر النهائي
+     - تحديث تاريخ "سارية منذ" عند النشر الرسمي
+     - ملف PDF للعقد الأساسي (template) يُرسل للعملاء المحتملين
+     - ربط Form مع CRM لتسجيل "accepted terms"
+
+  📂 ROLE TAGS MAP:
+     [FOR-DEV]     → المبرمج
+     [FOR-CONTENT] → كاتب المحتوى
+     [FOR-SEO]     → مختص السيو
+     [LEGAL-REV]   → مراجعة قانونية مطلوبة
+
+  ⚖️ NOTE: هذه صفحة قانونية. أي تعديل على محتواها القانوني يحتاج مراجعة
+             محامي سعودي متخصص. التعديلات التي طبّقتها v2 هي بنيوية فقط
+             (Schema + UX + links) — لا لمس للصياغة القانونية.
+═══════════════════════════════════════════════════════════════════════════════
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03403A">
+<meta name="robots" content="index, follow">
+
+<title>الشروط والأحكام | رواد الحلول المتقدمة الطبية</title>
+<meta name="description" content="الشروط والأحكام العامة لاستخدام خدمات رواد الحلول المتقدمة الطبية — شركة إدارة عيادات B2B في السعودية. خاضعة للأنظمة السعودية.">
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="رواد الحلول المتقدمة الطبية">
+<meta property="og:title" content="الشروط والأحكام | رواد الحلول المتقدمة الطبية">
+<meta property="og:description" content="الشروط والأحكام العامة لخدمات إدارة العيادات الطبية B2B في السعودية. خاضعة للقانون السعودي ومحاكم جدة أو SCCA.">
+<meta property="og:url" content="https://pioneersksa.com/terms.html">
+<meta property="og:image" content="https://pioneersksa.com/assets/og-terms.jpg">
+<meta name="brand-colors" content="#03403A,#56B0AC,#F5FFFE,#C9A34E">
+<meta name="theme-color" content="#03403A">
+<link rel="canonical" href="https://pioneersksa.com/terms.html">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+
+<!-- [FOR-SEO] Schema.org — v2: 4 → 6 types (+Person, +LocalBusiness, +Breadcrumb item fix) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pioneersksa.com/#organization",
+      "name": "رواد الحلول المتقدمة الطبية",
+      "alternateName": "Pioneers Advanced Medical Solutions",
+      "url": "https://pioneersksa.com/",
+      "logo": "https://pioneersksa.com/assets/logo.svg",
+      "telephone": "+966545456483",
+      "email": "contact@pioneersksa.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Commercial Registry (KSA)",
+        "value": "4030486501"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "حي الشاطئ",
+        "addressLocality": "جدة",
+        "addressRegion": "منطقة مكة المكرمة",
+        "addressCountry": "SA"
+      },
+      "founder": {"@id": "https://pioneersksa.com/about.html#ceo"}
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://pioneersksa.com/#localbusiness",
+      "name": "رواد الحلول المتقدمة الطبية",
+      "url": "https://pioneersksa.com/",
+      "telephone": "+966545456483",
+      "priceRange": "B2B Consulting",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "حي الشاطئ",
+        "addressLocality": "جدة",
+        "addressRegion": "منطقة مكة المكرمة",
+        "addressCountry": "SA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "21.5810",
+        "longitude": "39.1653"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://pioneersksa.com/about.html#ceo",
+      "name": "د. علاء محمدين",
+      "jobTitle": "COO & CEO",
+      "worksFor": {"@id": "https://pioneersksa.com/#organization"},
+      "description": "صيدلاني وخبير إدارة عيادات بخبرة 8 سنوات"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "هل تضمن رواد الحلول تحقيق نتائج مالية محددة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا — رواد الحلول لا تضمن نتائج مالية أو تشغيلية محددة. الأرقام التاريخية في الموقع (100×، 10×، 93%+) تخص عيادات بعينها في ظروف سوقية محددة، وقد لا تتكرر. المسؤولية محدودة بقيمة الرسوم المدفوعة خلال الـ12 شهراً السابقة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما الجهة القضائية المختصة بنزاعات رواد الحلول؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "المحاكم التجارية السعودية المختصة في جدة، أو المركز السعودي للتحكيم التجاري (SCCA) للنزاعات التجارية المعقدة. اللغة العربية هي المعتمدة في الإجراءات."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما نماذج التعاقد المتاحة مع رواد الحلول؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ثلاثة نماذج: (1) رسوم إدارة ثابتة Fixed Fee (2) نسبة من الإيرادات Revenue Share (3) النموذج الهجين Hybrid. يُحدَّد الأنسب بعد جلسة التشخيص المجانية."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://pioneersksa.com/terms.html#page",
+      "name": "الشروط والأحكام",
+      "description": "الشروط والأحكام العامة لخدمات إدارة العيادات الطبية في السعودية",
+      "inLanguage": "ar-SA",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "رواد الحلول المتقدمة الطبية",
+        "url": "https://pioneersksa.com/"
+      },
+      "publisher": {"@id": "https://pioneersksa.com/#organization"},
+      "datePublished": "2026-01-01",
+      "dateModified": "2026-04-24"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://pioneersksa.com/"},
+        {"@type": "ListItem", "position": 2, "name": "الشروط والأحكام", "item": "https://pioneersksa.com/terms.html"}
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="css/terms.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">انتقل إلى المحتوى</a>
+
+<!-- NAV -->
+<nav class="legal-nav" role="navigation" aria-label="Primary">
+  <a href="/" class="logo">
+    <div class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z" stroke="#56B0AC" stroke-width="1.5" fill="none"/></svg></div>
+    <div>
+      <span class="logo-ar">رواد الحلول المتقدمة</span>
+      <span class="logo-en">PIONEERS ADVANCED MEDICAL</span>
+    </div>
+  </a>
+  <a href="/" class="legal-nav-back">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+    العودة للرئيسية
+  </a>
+</nav>
+
+<!-- Breadcrumb -->
+<nav class="crumb" aria-label="مسار التنقل">
+  <div class="crumb-inner">
+    <a href="/">الرئيسية</a>
+    <span class="crumb-sep">›</span>
+    <span>الشروط والأحكام</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="legal-hero" aria-labelledby="hero-h1">
+  <div class="legal-hero-inner">
+    <span class="legal-hero-eyebrow">⚖️ وثيقة قانونية · Saudi Law</span>
+    <h1 id="hero-h1">الشروط والأحكام</h1>
+    <div class="legal-hero-meta">
+      <span>🗓 سارية منذ: 1 يناير 2026</span>
+      <span>🔄 آخر تحديث: 23 أبريل 2026</span>
+      <span>⚖ خاضعة للأنظمة السعودية</span>
+    </div>
+  </div>
+</section>
+
+<main id="main" class="legal-main">
+
+  <!-- Summary -->
+  <aside class="summary-card">
+    <h2>ملخص سريع (للقراءة أولاً)</h2>
+    <p>
+      <strong>هذه الوثيقة ليست عقداً.</strong> هي شروط عامة لاستخدام موقعنا والتفاعل معنا.
+      العقود الفعلية (إدارة عيادة، تسويق طبي، Turnkey) تُوقَّع منفصلة بعد جلسة تشخيص.
+    </p>
+    <p>
+      <strong>نحن شركة B2B فقط.</strong> نخدم أصحاب العيادات والمستثمرين والأطباء —
+      لسنا مقدّمي رعاية صحية مباشرة للمرضى.
+    </p>
+    <p><strong>التوافق الاستراتيجي:</strong> شركة سعودية تعمل ضمن إطار <strong>رؤية المملكة 2030</strong> لتطوير القطاع الصحي الخاص ورفع حصته من 23% إلى 60%.</p>
+    <p>
+      <strong>كل التزاماتنا تخضع للأنظمة السعودية</strong> (نظام الشركات، نظام المنافسة،
+      نظام حماية البيانات، أنظمة MOH و CCHI) والمحاكم السعودية المختصة في جدة.
+    </p>
+  </aside>
+
+  <!-- TOC -->
+  <nav class="toc" aria-labelledby="toc-h">
+    <h3 id="toc-h">فهرس الأقسام</h3>
+    <ol>
+      <li><a href="#sec1">التعريفات</a></li>
+      <li><a href="#sec2">القبول والأهلية</a></li>
+      <li><a href="#sec3">نطاق الخدمات</a></li>
+      <li><a href="#sec4">جلسة الاستشارة المجانية</a></li>
+      <li><a href="#sec5">عملية التعاقد</a></li>
+      <li><a href="#sec6">الالتزامات المالية</a></li>
+      <li><a href="#sec7">حدود المسؤولية</a></li>
+      <li><a href="#sec8">الملكية الفكرية</a></li>
+      <li><a href="#sec9">السرية</a></li>
+      <li><a href="#sec10">الامتثال التنظيمي</a></li>
+      <li><a href="#sec11">القوة القاهرة</a></li>
+      <li><a href="#sec12">القانون الحاكم والتحكيم</a></li>
+      <li><a href="#sec13">الإنهاء</a></li>
+      <li><a href="#sec14">أحكام عامة</a></li>
+    </ol>
+  </nav>
+
+  <!-- Section 1 — Definitions -->
+  <section class="legal-section" id="sec1" aria-labelledby="sec1-h">
+    <h2 id="sec1-h"><span class="sec-num">01</span>التعريفات</h2>
+    <p>حيثما ورد في هذه الوثيقة، تحمل المصطلحات التالية المعاني الموضحة:</p>
+
+    <dl class="definitions-grid">
+      <div class="def-card">
+        <dt>«الشركة» / «نحن»</dt>
+        <dd>شركة رواد الحلول المتقدمة الطبية · س.ت 4030486501 · يُديرها د. علاء محمدين (مؤسس ورئيس تنفيذي)</dd>
+      </div>
+
+      <div class="def-card">
+        <dt>«العميل» / «أنت»</dt>
+        <dd>أي شخص طبيعي أو اعتباري يستخدم موقعنا أو يتواصل معنا</dd>
+      </div>
+
+      <div class="def-card">
+        <dt>«الموقع»</dt>
+        <dd>pioneersksa.com وجميع صفحاته الفرعية</dd>
+      </div>
+
+      <div class="def-card">
+        <dt>«الخدمات»</dt>
+        <dd>إدارة العيادات، التسويق الطبي، تأسيس Turnkey، الاستشارات</dd>
+      </div>
+
+      <div class="def-card">
+        <dt>«الاستشارة»</dt>
+        <dd>جلسة تشخيصية مجانية 45 دقيقة قبل أي تعاقد</dd>
+      </div>
+
+      <div class="def-card">
+        <dt>«العقد»</dt>
+        <dd>اتفاقية تعاقدية موقّعة بين الشركة والعميل بعد الاستشارة</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Section 2 — Acceptance -->
+  <section class="legal-section" id="sec2" aria-labelledby="sec2-h">
+    <h2 id="sec2-h"><span class="sec-num">02</span>القبول والأهلية</h2>
+
+    <h3>2.1 قبول الشروط</h3>
+    <p>
+      باستخدامك لموقعنا أو التواصل معنا بأي وسيلة (نموذج، واتساب، بريد، هاتف)،
+      فإنك تُوافق على هذه الشروط. إذا لم توافق، يُرجى التوقف عن استخدام الموقع.
+    </p>
+
+    <h3>2.2 أهلية الاستخدام</h3>
+    <p>للتعاقد معنا، يجب أن تكون:</p>
+    <ul>
+      <li>بالغاً <strong>18 عاماً</strong> فأكثر</li>
+      <li>مؤهّلاً قانونياً للدخول في علاقات تعاقدية</li>
+      <li>صاحب صلاحية اتخاذ قرارات تجارية (مالك، مستثمر، أو من ينوبه رسمياً)</li>
+      <li>تعمل في إطار القطاع الصحي الخاص في المملكة العربية السعودية أو دول الخليج</li>
+    </ul>
+
+    <div class="note-box note-box-critical">
+      <strong>ما لا نقدّمه:</strong> خدماتنا ليست موجّهة لمرضى يبحثون عن استشارة طبية شخصية.
+      نحن شركة إدارة B2B — للاستشارات الطبية، يُرجى التواصل مع طبيب مرخص في عيادة متخصصة.
+    </div>
+  </section>
+
+  <!-- Section 3 — Services -->
+  <section class="legal-section" id="sec3" aria-labelledby="sec3-h">
+    <h2 id="sec3-h"><span class="sec-num">03</span>نطاق الخدمات</h2>
+
+    <p>تقدّم الشركة الخدمات التالية (تفاصيل كل خدمة في صفحاتها المختصة):</p>
+    <ul>
+      <li><strong>إدارة العيادات المتكاملة:</strong> التشغيل اليومي، HR، الامتثال، التقارير المالية، التأسيس</li>
+      <li><strong>التسويق الطبي:</strong> SEO، الإعلانات المدفوعة، Content Marketing، إدارة السمعة، AI Marketing</li>
+      <li><strong>Turnkey Setup:</strong> تأسيس عيادة جديدة من الصفر حتى الافتتاح</li>
+      <li><strong>الاستشارات التشغيلية والتنظيمية:</strong> تحليل وتشخيص لمرة واحدة أو متعدد</li>
+    </ul>
+
+    <h3>3.1 حدود الخدمة</h3>
+    <ul>
+      <li>نخدم <strong>القطاع الصحي الخاص</strong> في المملكة العربية السعودية بشكل أساسي</li>
+      <li>نقبل عملاء من دول الخليج بعد تقييم كل حالة</li>
+      <li>لا نخدم القطاع الحكومي (MOH، مستشفيات حكومية)</li>
+      <li>لا نقدم خدمات طبية سريرية (تشخيص، علاج، وصف أدوية)</li>
+      <li>لا نبيع أجهزة أو أدوية — لسنا مورّدين</li>
+    </ul>
+  </section>
+
+  <!-- Section 4 — Free Consultation -->
+  <section class="legal-section" id="sec4" aria-labelledby="sec4-h">
+    <h2 id="sec4-h"><span class="sec-num">04</span>جلسة الاستشارة المجانية</h2>
+
+    <p>
+      نقدّم جلسة تشخيص مجانية مدتها 45 دقيقة للعملاء المحتملين. هذه الجلسة تخضع للشروط التالية:
+    </p>
+
+    <h3>4.1 طبيعة الجلسة</h3>
+    <ul>
+      <li>مجانية بالكامل — لا رسوم، لا التزامات خفية</li>
+      <li>تشخيص أولي لحالة عيادتك + خطة مقترحة</li>
+      <li>تقرير كتابي يصلك خلال 72 ساعة عمل بعد الجلسة</li>
+      <li>لا تُعدّ الجلسة عقداً بحد ذاتها — هي مرحلة تقييم متبادل</li>
+    </ul>
+
+    <h3>4.2 حدود الاستشارة</h3>
+    <p>
+      المعلومات والنصائح المقدّمة في الجلسة <strong>استرشادية وليست ملزمة</strong>. لا تضمن الشركة
+      تحقيق نتائج محددة من تطبيق أي توصية دون التعاقد الرسمي على التنفيذ.
+    </p>
+
+    <div class="note-box note-box-warning">
+      <strong>تنويه مهم:</strong> التقرير الكتابي الصادر عن جلسة الاستشارة المجانية
+      مرجع تحليلي عام وليس بديلاً عن دراسة جدوى تفصيلية أو مراجعة قانونية/محاسبية مختصة.
+    </div>
+  </section>
+
+  <!-- Section 5 — Contracting -->
+  <section class="legal-section" id="sec5" aria-labelledby="sec5-h">
+    <h2 id="sec5-h"><span class="sec-num">05</span>عملية التعاقد</h2>
+
+    <p>
+      إذا قرّرت أنت والشركة المضي في تعاون رسمي، تتم العملية كما يلي:
+    </p>
+
+    <ol style="list-style:decimal;padding-right:22px;margin:14px 0;">
+      <li style="margin-bottom:10px;">نُقدّم عرضاً تعاقدياً مكتوباً خلال 5 أيام عمل من طلبك</li>
+      <li style="margin-bottom:10px;">العرض يتضمن: نطاق العمل، المدة، النموذج المالي، KPIs، شروط الإنهاء</li>
+      <li style="margin-bottom:10px;">تراجع العرض مع مستشار قانوني مستقل (نوصي بذلك صراحةً)</li>
+      <li style="margin-bottom:10px;">تُوقَّع الاتفاقية النهائية بعد مفاوضات متبادلة</li>
+      <li style="margin-bottom:10px;">العقد الموقَّع يُلغي هذه الشروط العامة ويحل محلها في كل ما تعارض</li>
+    </ol>
+
+    <h3>5.1 نماذج التعاقد المتاحة</h3>
+    <ul>
+      <li><strong>رسوم إدارة ثابتة (Fixed Fee):</strong> مبلغ شهري محدد مسبقاً</li>
+      <li><strong>نسبة من الإيرادات (Revenue Share):</strong> نسبة متفق عليها من إيرادات العيادة</li>
+      <li><strong>النموذج الهجين (Hybrid):</strong> رسوم أساسية + نسبة متغيرة حسب الأداء</li>
+    </ul>
+    <p>يُحدَّد النموذج الأنسب بعد جلسة التشخيص والتحقق من البيانات المالية للعيادة.</p>
+  </section>
+
+  <!-- Section 6 — Financial -->
+  <section class="legal-section" id="sec6" aria-labelledby="sec6-h">
+    <h2 id="sec6-h"><span class="sec-num">06</span>الالتزامات المالية</h2>
+
+    <h3>6.1 الرسوم</h3>
+    <p>
+      رسوم كل خدمة تُحدَّد في العقد الفردي مع كل عميل بناءً على حجم العمل ونطاقه.
+      لا توجد أسعار ثابتة معلنة لأن كل حالة مختلفة.
+    </p>
+
+    <h3>6.2 الضريبة المضافة VAT</h3>
+    <p>
+      جميع الأسعار المذكورة في العقود تُعرض <strong>قبل احتساب ضريبة القيمة المضافة</strong>
+      (15% حالياً وفق نظام ضريبة القيمة المضافة السعودي). تُضاف الضريبة وفق الأنظمة السارية.
+    </p>
+
+    <h3>6.3 طرق الدفع</h3>
+    <ul>
+      <li>تحويل بنكي إلى حسابنا البنكي السعودي (التفاصيل في العقد)</li>
+      <li>دفعات شهرية أو ربع سنوية حسب النموذج المتفق عليه</li>
+      <li>فواتير ضريبية رسمية تصدر عن نظام الشركة</li>
+      <li>عملة التعامل: الريال السعودي (SAR) بشكل أساسي</li>
+    </ul>
+
+    <h3>6.4 التأخر في السداد</h3>
+    <p>
+      في حال التأخر عن السداد <strong>أكثر من 30 يوماً</strong> من تاريخ استحقاق الفاتورة،
+      يحق للشركة تعليق الخدمات حتى سداد المستحقات، مع إشعار كتابي مسبق مدته 7 أيام.
+    </p>
+  </section>
+
+  <!-- Section 7 — Liability -->
+  <section class="legal-section" id="sec7" aria-labelledby="sec7-h">
+    <h2 id="sec7-h"><span class="sec-num">07</span>حدود المسؤولية</h2>
+
+    <div class="note-box note-box-critical">
+      <strong>⚠️ نقطة جوهرية:</strong> لا تضمن الشركة تحقيق نتائج مالية أو تشغيلية محددة.
+      كل الأرقام التاريخية المعروضة في موقعنا (100×، 10×، 93%+) تخص عيادات بعينها
+      في ظروف سوقية محددة، وقد لا تتكرر لعيادات أخرى.
+    </div>
+
+    <h3>7.1 ما نضمنه</h3>
+    <ul>
+      <li>بذل العناية المهنية في تقديم خدماتنا</li>
+      <li>الالتزام بالأنظمة السعودية ذات الصلة</li>
+      <li>الشفافية الكاملة في التقارير الشهرية</li>
+      <li>سرية معلوماتك المالية والتشغيلية</li>
+    </ul>
+
+    <h3>7.2 ما لا نضمنه</h3>
+    <ul>
+      <li>نتائج مالية محددة (إيرادات، نسبة نمو، ROI)</li>
+      <li>تغيّرات في السوق، المنافسة، أو السلوك الاستهلاكي</li>
+      <li>قرارات الجهات التنظيمية (MOH, SFDA) التي تؤثر على القطاع</li>
+      <li>أداء أطراف ثالثة خارج سيطرتنا (Meta Ads، Google Ads، منصات التواصل)</li>
+    </ul>
+
+    <h3>7.3 حد المسؤولية</h3>
+    <p>
+      في أقصى الأحوال، تكون مسؤولية الشركة <strong>محدودة بقيمة الرسوم المدفوعة</strong>
+      خلال الـ12 شهراً السابقة لحادثة موضوع الشكوى. لا نتحمّل أي مسؤولية عن:
+    </p>
+    <ul>
+      <li>خسائر غير مباشرة (فقدان فرصة، سمعة، أرباح متوقعة)</li>
+      <li>قرارات العميل المستقلة المتخذة بناءً على نصائحنا</li>
+      <li>خروقات الامتثال الناتجة عن تصرفات العميل أو موظفيه</li>
+    </ul>
+  </section>
+
+  <!-- Section 8 — IP -->
+  <section class="legal-section" id="sec8" aria-labelledby="sec8-h">
+    <h2 id="sec8-h"><span class="sec-num">08</span>الملكية الفكرية</h2>
+
+    <h3>8.1 محتوى الموقع</h3>
+    <p>
+      جميع محتويات موقع pioneersksa.com (النصوص، الصور، التصاميم، الشعارات، الكود)
+      مملوكة للشركة ومحمية بموجب نظام حماية حقوق المؤلف السعودي.
+    </p>
+
+    <h3>8.2 الاستخدام المسموح</h3>
+    <ul>
+      <li>مشاهدة الموقع للاستخدام الشخصي أو التجاري المشروع</li>
+      <li>مشاركة الروابط على وسائل التواصل</li>
+      <li>الاقتباس المحدود (ضمن حقوق الاستشهاد) مع ذكر المصدر</li>
+    </ul>
+
+    <h3>8.3 الاستخدام الممنوع</h3>
+    <ul>
+      <li>نسخ وإعادة نشر محتوى كامل (مقالات، صفحات، دراسات حالة) دون إذن كتابي</li>
+      <li>استخدام الشعار أو الهوية البصرية لأغراض تجارية</li>
+      <li>نسخ الكود المصدري أو هندسة عكسية للمنصات</li>
+    </ul>
+
+    <h3>8.4 بيانات العميل</h3>
+    <p>
+      البيانات التشغيلية الخاصة بعيادة العميل (أرقام، استراتيجيات، قرارات) تبقى
+      <strong>ملكاً للعميل حصراً</strong>. نعتبرها أصولاً مؤتمنة لدينا للمدة التعاقدية فقط.
+    </p>
+  </section>
+
+  <!-- Section 9 — Confidentiality -->
+  <section class="legal-section" id="sec9" aria-labelledby="sec9-h">
+    <h2 id="sec9-h"><span class="sec-num">09</span>السرية</h2>
+
+    <p>
+      نلتزم بأعلى مستويات السرية حول كل معلومة نتلقّاها منك:
+    </p>
+    <ul>
+      <li>لا نكشف أرقامك المالية، استراتيجياتك، أو معلومات فريقك لأي طرف ثالث</li>
+      <li>كل موظفينا موقّعون على اتفاقيات سرية صارمة</li>
+      <li>السرية تستمر <strong>5 سنوات بعد انتهاء العقد</strong></li>
+      <li>استثناء وحيد: الإفصاح الإجباري للجهات الحكومية بأمر قضائي رسمي</li>
+    </ul>
+
+    <div class="note-box">
+      <strong>Case Studies ودراسات الحالة:</strong> لا نذكر اسم عيادتك أو أرقامك التفصيلية
+      في أي محتوى تسويقي إلا بعد موافقتك الخطية الصريحة. حتى ذلك الحين، نُشير إليك بوصف عام فقط.
+    </div>
+  </section>
+
+  <!-- Section 10 — Regulatory -->
+  <section class="legal-section" id="sec10" aria-labelledby="sec10-h">
+    <h2 id="sec10-h"><span class="sec-num">10</span>الامتثال التنظيمي</h2>
+
+    <h3>10.1 التزاماتنا</h3>
+    <p>تعمل الشركة ضمن إطار الأنظمة السعودية التالية:</p>
+    <ul>
+      <li><strong>وزارة الصحة (MOH):</strong> الالتزام بلوائح الإعلانات الصحية والممارسة الطبية</li>
+      <li><strong>مجلس الضمان الصحي (CCHI):</strong> معايير التأمين الصحي</li>
+      <li><strong>الهيئة السعودية للاعتماد الصحي (CBAHI):</strong> معايير الجودة</li>
+      <li><strong>الهيئة العامة للغذاء والدواء (SFDA):</strong> ضوابط الأجهزة والأدوية الطبية</li>
+      <li><strong>الهيئة السعودية للبيانات والذكاء الاصطناعي (SDAIA):</strong> نظام PDPL</li>
+      <li><strong>هيئة الزكاة والضريبة والجمارك:</strong> ضريبة القيمة المضافة والزكاة</li>
+    </ul>
+
+    <h3>10.2 التزامات العميل</h3>
+    <p>
+      يتعهّد العميل بأن عيادته أو مشروعه:
+    </p>
+    <ul>
+      <li>حاصل على جميع التراخيص المطلوبة من MOH والجهات المعنية</li>
+      <li>يُطبّق معايير السلامة والجودة الصحية</li>
+      <li>يلتزم بنظام PDPL في التعامل مع بيانات مرضاه</li>
+      <li>مُسجّل في نظام ضريبة القيمة المضافة (إذا كان مطلوباً)</li>
+    </ul>
+  </section>
+
+  <!-- Section 11 — Force Majeure -->
+  <section class="legal-section" id="sec11" aria-labelledby="sec11-h">
+    <h2 id="sec11-h"><span class="sec-num">11</span>القوة القاهرة</h2>
+
+    <p>
+      لا يُعدّ أي من الطرفين مخلاً بالتزاماته إذا حال دون تنفيذها سبب خارج عن إرادته،
+      ومن ذلك:
+    </p>
+    <ul>
+      <li>الكوارث الطبيعية والأوبئة</li>
+      <li>قرارات حكومية طارئة تُعيق العمل (مثل إجراءات طوارئ صحية)</li>
+      <li>الحروب، النزاعات المسلحة، الاضطرابات المدنية</li>
+      <li>انقطاع واسع للبنية التحتية (إنترنت، كهرباء) لمدة طويلة</li>
+    </ul>
+
+    <p>
+      في حال القوة القاهرة، يُعلَّق تنفيذ الالتزامات للمدة اللازمة، ويتشاور الطرفان
+      حول الخيارات المتاحة (تعديل، تأجيل، إنهاء ودّي).
+    </p>
+  </section>
+
+  <!-- Section 12 — Governing Law -->
+  <section class="legal-section" id="sec12" aria-labelledby="sec12-h">
+    <h2 id="sec12-h"><span class="sec-num">12</span>القانون الحاكم وفضّ النزاعات</h2>
+
+    <h3>12.1 القانون الحاكم</h3>
+    <p>
+      تخضع هذه الشروط وأي عقد لاحق يُبرَم مع الشركة <strong>لأحكام الأنظمة واللوائح
+      المعمول بها في المملكة العربية السعودية</strong> دون الإشارة إلى قواعد تنازع القوانين.
+    </p>
+
+    <h3>12.2 حل النزاعات</h3>
+    <p>في حال نشوب أي خلاف، يتم اتباع الترتيب التالي:</p>
+
+    <ol style="list-style:decimal;padding-right:22px;margin:14px 0;">
+      <li style="margin-bottom:10px;">
+        <strong>التفاوض الودي:</strong> محاولة حل الخلاف خلال 30 يوماً من إبلاغ الطرف الآخر كتابياً
+      </li>
+      <li style="margin-bottom:10px;">
+        <strong>الوساطة:</strong> إذا فشل التفاوض، يُحال الأمر للوساطة عبر جهة متخصصة يتفق الطرفان عليها
+      </li>
+      <li style="margin-bottom:10px;">
+        <strong>التحكيم أو القضاء:</strong> في حال فشل الوساطة، يُحال النزاع إلى:
+        <ul style="margin-top:8px;">
+          <li>المركز السعودي للتحكيم التجاري (SCCA) — للنزاعات التجارية المعقدة</li>
+          <li><strong>أو</strong> المحاكم التجارية السعودية المختصة في مدينة جدة</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="note-box note-box-warning">
+      <strong>اللغة الرسمية:</strong> اللغة العربية هي المعتمدة في كل الإجراءات القانونية.
+      أي نسخة إنجليزية من الوثائق تكون استرشادية فقط.
+    </div>
+  </section>
+
+  <!-- Section 13 — Termination -->
+  <section class="legal-section" id="sec13" aria-labelledby="sec13-h">
+    <h2 id="sec13-h"><span class="sec-num">13</span>الإنهاء</h2>
+
+    <h3>13.1 إنهاء بالتراضي</h3>
+    <p>
+      يجوز للطرفين إنهاء أي عقد بالتراضي الكتابي في أي وقت، مع تسوية المستحقات المالية
+      حتى تاريخ الإنهاء.
+    </p>
+
+    <h3>13.2 إنهاء من طرف واحد</h3>
+    <p>يحق لأي طرف إنهاء العقد بإشعار كتابي مدته:</p>
+    <ul>
+      <li><strong>30 يوماً</strong> في العقود قصيرة الأجل (أقل من سنة)</li>
+      <li><strong>60 يوماً</strong> في العقود طويلة الأجل (سنة فأكثر)</li>
+      <li><strong>فوري</strong> في حال إخلال جوهري من الطرف الآخر لم يُعالَج خلال 14 يوماً من الإنذار</li>
+    </ul>
+
+    <h3>13.3 آثار الإنهاء</h3>
+    <ul>
+      <li>تسوية جميع المستحقات المالية المتبادلة</li>
+      <li>إعادة بيانات العميل وحذف نسخنا منها (عدا ما يوجب القانون الاحتفاظ به)</li>
+      <li>انتقال ملكية المحتوى والأصول المنتجة خلال العقد للعميل (وفق البنود التعاقدية)</li>
+      <li>استمرار التزامات السرية لمدة 5 سنوات بعد الإنهاء</li>
+    </ul>
+  </section>
+
+  <!-- Section 14 — General -->
+  <section class="legal-section" id="sec14" aria-labelledby="sec14-h">
+    <h2 id="sec14-h"><span class="sec-num">14</span>أحكام عامة</h2>
+
+    <h3>14.1 التعديلات</h3>
+    <p>
+      تحتفظ الشركة بحق تعديل هذه الشروط في أي وقت. تُعلَن التعديلات على الموقع
+      وتسري بعد 30 يوماً من النشر، إلا للعقود القائمة التي تخضع لشروطها الخاصة.
+    </p>
+
+    <h3>14.2 فصل الأحكام</h3>
+    <p>
+      إذا تبيّن بطلان أو عدم نفاذ أي بند من هذه الشروط، تبقى باقي البنود نافذة وسارية.
+    </p>
+
+    <h3>14.3 التنازل عن الحقوق</h3>
+    <p>
+      عدم مطالبة أي طرف بحق من حقوقه في وقت معيّن لا يُعدّ تنازلاً عنه،
+      ويحق المطالبة به في أي وقت لاحق.
+    </p>
+
+    <h3>14.4 الاتفاق الكامل</h3>
+    <p>
+      تُمثّل هذه الشروط مع العقد الموقَّع (إن وُجد) وسياسة الخصوصية
+      <strong>الاتفاق الكامل</strong> بين الطرفين، وتلغي أي تفاهمات سابقة شفهية أو كتابية.
+    </p>
+
+    <h3>14.5 النسخة المرجعية</h3>
+    <p>
+      النسخة العربية من هذه الوثيقة هي <strong>النسخة الرسمية والمرجعية</strong>.
+      أي ترجمة إنجليزية تُقدَّم للإيضاح فقط.
+    </p>
+  </section>
+
+  <!--
+    [FOR-CONTENT] FAQ Section — v2 NEW
+    يطابق FAQ Schema الموجود (3 أسئلة). كان Schema فيه 3 أسئلة بلا HTML،
+    مما يسبب Google Search Console warning "Schema doesn't match content".
+    الآن متطابقان (3 = 3).
+  -->
+  <section class="legal-section" id="faq" aria-labelledby="faq-h" style="margin-top:40px;padding-top:32px;border-top:2px solid var(--border);">
+    <h2 id="faq-h" style="font-size:24px;margin-bottom:8px;">
+      <span class="sec-num" style="background:var(--teal);color:var(--off);">?</span>
+      الأسئلة الشائعة القانونية
+    </h2>
+    <p style="color:var(--muted);margin-bottom:24px;">
+      أسئلة يطرحها أصحاب العيادات والمستثمرون قبل التعاقد.
+    </p>
+
+    <details style="padding:16px 20px;background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:12px;">
+      <summary style="cursor:pointer;font-weight:700;font-family:var(--f-head);color:var(--dark);line-height:1.6;">
+        هل تضمن رواد الحلول تحقيق نتائج مالية محددة؟
+      </summary>
+      <div style="padding-top:12px;margin-top:12px;border-top:1px solid var(--border);color:var(--muted);line-height:1.85;">
+        <strong>لا</strong> — رواد الحلول لا تضمن نتائج مالية أو تشغيلية محددة. الأرقام التاريخية
+        في الموقع (100×، 10×، 93%+) تخص عيادات بعينها في ظروف سوقية محددة، وقد لا تتكرر.
+        المسؤولية محدودة بقيمة الرسوم المدفوعة خلال الـ12 شهراً السابقة (راجع القسم 07).
+      </div>
+    </details>
+
+    <details style="padding:16px 20px;background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:12px;">
+      <summary style="cursor:pointer;font-weight:700;font-family:var(--f-head);color:var(--dark);line-height:1.6;">
+        ما الجهة القضائية المختصة بنزاعات رواد الحلول؟
+      </summary>
+      <div style="padding-top:12px;margin-top:12px;border-top:1px solid var(--border);color:var(--muted);line-height:1.85;">
+        المحاكم التجارية السعودية المختصة في <strong>جدة</strong>، أو
+        <strong>المركز السعودي للتحكيم التجاري (SCCA)</strong> للنزاعات التجارية المعقدة.
+        اللغة العربية هي المعتمدة في الإجراءات (راجع القسم 12).
+      </div>
+    </details>
+
+    <details style="padding:16px 20px;background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:12px;">
+      <summary style="cursor:pointer;font-weight:700;font-family:var(--f-head);color:var(--dark);line-height:1.6;">
+        ما نماذج التعاقد المتاحة مع رواد الحلول؟
+      </summary>
+      <div style="padding-top:12px;margin-top:12px;border-top:1px solid var(--border);color:var(--muted);line-height:1.85;">
+        ثلاثة نماذج: <strong>(1)</strong> رسوم إدارة ثابتة Fixed Fee —
+        <strong>(2)</strong> نسبة من الإيرادات Revenue Share —
+        <strong>(3)</strong> النموذج الهجين Hybrid.
+        يُحدَّد الأنسب بعد جلسة التشخيص المجانية (راجع القسمين 04 و 05).
+      </div>
+    </details>
+  </section>
+
+  <!-- Contact -->
+  <div class="contact-card">
+    <h3>أسئلة قانونية؟</h3>
+    <p>
+      لأي استفسار عن هذه الشروط أو طلب نسخة موقّعة،
+      تواصل مع فريقنا القانوني مباشرة.
+    </p>
+    <div class="contact-card-links">
+      <a href="mailto:legal@pioneersksa.com">legal@pioneersksa.com</a>
+      <span style="opacity:0.4">·</span>
+      <a href="https://wa.me/966545456483" target="_blank" rel="noopener">واتساب</a>
+      <span style="opacity:0.4">·</span>
+      <a href="tel:+966545456483">+966 54 545 6483</a>
+      <span style="opacity:0.4">·</span>
+      <a href="/contact.html">نموذج التواصل</a>
+    </div>
+  </div>
+
+</main>
+
+<!--
+  [FOR-DEV] Mobile Sticky CTA — v2 NEW (اتساق مع cases/contact/services/Home/medical-marketing v2)
+  يظهر فقط ≤700px لتحسين Conversion على الجوال.
+-->
+
+<div class="sticky-cta-legal" aria-label="تواصل قانوني سريع للجوال">
+  <a href="mailto:legal@pioneersksa.com?subject=استفسار%20قانوني%20-%20الشروط%20والأحكام" class="legal">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    legal@pioneersksa.com
+  </a>
+  <a href="https://wa.me/966545456483?text=استفسار%20قانوني" class="wa" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+    واتساب
+  </a>
+</div>
+
+<!-- Footer -->
+<footer class="legal-footer" role="contentinfo">
+  <div class="legal-footer-inner">
+    <div class="legal-footer-copy">
+      © 2026 رواد الحلول المتقدمة الطبية · س.ت: 4030486501
+    </div>
+    <div>
+      <a href="/">الرئيسية</a>
+      <a href="/about.html">من نحن</a>
+      <a href="/services.html">خدماتنا</a>
+      <a href="/privacy.html">سياسة الخصوصية</a>
+      <a href="/contact.html">تواصل</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

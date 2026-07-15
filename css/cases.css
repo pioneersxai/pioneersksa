@@ -1,0 +1,124 @@
+/* ═══════════════════════════════════════════════════════════════
+   Cases Page — Styles (استُبقيت كما هي في v1 + إضافات v2)
+   ═══════════════════════════════════════════════════════════════ */
+
+.results-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--dark-mid);
+  border-top:1px solid rgba(86,176,172,0.15);
+  border-bottom:1px solid rgba(86,176,172,0.15);
+}
+.r-item{padding:28px 24px;text-align:center;}
+.r-num{font-size:42px;font-weight:900;color:var(--teal);font-family:'Inter',sans-serif;line-height:1;}
+.r-lbl{font-size:12.5px;color:rgba(245,255,254,0.45);margin-top:6px;}
+
+/* Case Study full card */
+.case-full{
+  margin-bottom:72px;
+  border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;
+}
+.case-header{
+  padding:56px;background:var(--dark);
+  display:grid;grid-template-columns:1fr auto;align-items:start;gap:36px;
+}
+
+/* [FOR-DEV] v2 ADDITION: شعار العيادة الشريكة (بعد توفّر الإذن) */
+.client-logo{
+  max-height:40px; width:auto; opacity:0.85;
+  margin-bottom:16px; display:block;
+}
+
+.case-badge-lg{
+  display:flex;align-items:center;justify-content:center;
+  width:110px;height:110px;border-radius:var(--r-lg);
+  background:rgba(86,176,172,0.1);border:1px solid rgba(86,176,172,0.25);
+  flex-shrink:0;
+}
+.case-badge-lg .big-num{font-size:36px;font-weight:900;color:var(--teal);font-family:'Inter',sans-serif;line-height:1;}
+.case-badge-lg .big-lbl{font-size:10px;color:rgba(245,255,254,0.4);letter-spacing:1px;text-align:center;font-family:'Inter',sans-serif;}
+.case-tag{display:inline-block;padding:5px 14px;border-radius:50px;background:rgba(86,176,172,0.15);border:1px solid rgba(86,176,172,0.25);font-size:10.5px;color:var(--teal);font-weight:700;letter-spacing:1px;font-family:'Inter',sans-serif;margin-bottom:12px;}
+.case-title{font-size:30px;font-weight:900;color:var(--white-br);margin-bottom:6px;}
+.case-sub{font-size:14px;color:rgba(245,255,254,0.4);}
+
+.case-body{
+  padding:48px 56px;background:var(--white);
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;
+}
+.cb-section h3{font-size:16px;font-weight:800;color:var(--dark);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--border);}
+.result-list{display:flex;flex-direction:column;gap:10px;}
+.result-item{display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--off);border-radius:10px;border-right:3px solid var(--teal);}
+.r-icon{font-size:18px;flex-shrink:0;}
+.r-text strong{display:block;font-size:14px;font-weight:700;color:var(--dark);}
+.r-text span{font-size:12.5px;color:var(--muted);}
+
+.challenge-list{display:flex;flex-direction:column;gap:8px;}
+.challenge-item{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--dark);}
+.ch-dot{width:6px;height:6px;border-radius:50%;background:rgba(200,60,60,0.5);flex-shrink:0;margin-top:8px;}
+
+.case-footer{padding:28px 56px;background:var(--off);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.cf-stat{display:flex;gap:32px;flex-wrap:wrap;}
+.cf-s{text-align:center;}
+.cf-s .n{font-size:24px;font-weight:900;color:var(--dark);font-family:'Inter',sans-serif;}
+.cf-s .l{font-size:11.5px;color:var(--muted);}
+
+.sector-tag{padding:6px 14px;border-radius:8px;background:var(--off);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--dark-mid);}
+
+/* [FOR-DEV] v2 ADDITION: Testimonial quote داخل case-body */
+.testimonial{
+  margin-top:24px; padding:20px 24px; background:#FAFDFC;
+  border-right:3px solid var(--gold, #C9A34E);
+  border-radius:10px;
+}
+.testimonial-text{font-size:14.5px; color:var(--dark); line-height:1.75; font-style:italic; margin:0 0 10px;}
+.testimonial-attr{font-size:12.5px; color:var(--muted); font-weight:700;}
+
+/* trust quote */
+.trust-quote{
+  background:var(--dark);padding:56px;margin:0 0 72px;
+  border-radius:var(--r-xl);
+  border:1px solid rgba(86,176,172,0.15);
+  text-align:center;
+  position:relative;
+}
+.tq-avatar{
+  width:72px; height:72px; border-radius:50%;
+  object-fit:cover; margin:0 auto 16px;
+  border:2px solid var(--teal);
+  background:rgba(86,176,172,0.1);
+}
+.tq-text{font-size:20px;color:rgba(245,255,254,0.85);line-height:1.8;max-width:680px;margin:0 auto 24px;font-style:italic;}
+.tq-attr{font-size:13px;color:var(--teal);font-weight:700;}
+
+/* [FOR-DEV] v2 ADDITION: CTAs مقسّمة لـ3 personas */
+.persona-ctas{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+  max-width:880px; margin:24px auto 0;
+}
+.persona-card{
+  background:rgba(255,255,255,0.04); border:1px solid rgba(86,176,172,0.2);
+  border-radius:12px; padding:20px 18px; text-align:center;
+  transition:all 0.25s ease;
+}
+.persona-card:hover{
+  background:rgba(86,176,172,0.08);
+  border-color:rgba(86,176,172,0.45);
+  transform:translateY(-2px);
+}
+.persona-icon{font-size:28px; margin-bottom:8px;}
+.persona-title{font-size:14px; font-weight:800; color:var(--white-br); margin-bottom:6px;}
+.persona-desc{font-size:12px; color:rgba(245,255,254,0.55); margin-bottom:14px; line-height:1.5;}
+.persona-btn{
+  display:inline-block; padding:9px 18px; background:var(--teal);
+  color:var(--dark); font-size:12.5px; font-weight:800;
+  border-radius:8px; text-decoration:none; font-family:'Inter',sans-serif;
+}
+.persona-btn:hover{background:#6BC0BC;}
+
+@media(max-width:1000px){
+  .results-bar{grid-template-columns:1fr 1fr;}
+  .case-header{grid-template-columns:1fr;padding:32px 24px;}
+  .case-body{grid-template-columns:1fr;padding:32px 24px;}
+  .case-footer{padding:24px;}
+  .trust-quote{padding:36px 24px;}
+  .persona-ctas{grid-template-columns:1fr; max-width:420px;}
+}
