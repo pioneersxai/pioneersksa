@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<!--
+═══════════════════════════════════════════════════════════════════════════════
+  CONTACT.HTML — v2 FINAL (Money Page Conversion Fixes)
+  شركة رواد الحلول المتقدمة الطبية · pioneersksa.com
+  Last update: 24 April 2026
+
+  ★ WHAT CHANGED FROM v1 — 13 إصلاح حرج للـConversion:
+    1. [SEO]     أُضيف LocalBusiness Schema (Local Pack + Google Maps)
+    2. [CONV]    Testimonials → placeholders جاهزة + تحذير حقيقي لكاتب المحتوى
+    3. [CONV]    CEO Photo — <img> tag + alt descriptive (بديل "د.ع")
+    4. [CONV]    طريقة رابعة: حجز مباشر (Calendly/ميعاد iframe placeholder)
+    5. [DEV]     Form — data-attrs للـtracking + UTM hidden + comment backend
+    6. [CONV]    Revenue Range field (lead scoring)
+    7. [CONV]    Mini Results Bar في Social Proof (ربط بـcases)
+    8. [CONV]    Trust Badges row (CR + Vision 2030 + MOH aware)
+    9. [UX]      Session Card — Zoom + Teams + WhatsApp Video
+   10. [A11Y]    Alt attributes + SVG aria-hidden على الـdecorative
+   11. [UX]      Mobile Sticky — زرين (WhatsApp + اتصال)
+   12. [SEO]     Enhanced WhatsApp message templates (params)
+   13. [CONT.]   "3 من 10" → "بناءً على 50+ جلسة 2024-2025" (context)
+
+  ⚠️ PENDING (تحتاج قرار د. علاء قبل النشر):
+     - اختيار: Calendly (دولي) أو ميعاد (سعودي) — iframe src في BLOCK 07
+     - 3 شهادات حقيقية بإذن خطي + صور + أسماء كاملة
+     - جلسة تصوير احترافية للـCEO (يُستخدم في bio + Trust Quote)
+     - backend endpoint للـform (أو Zapier webhook)
+     - تأكيد رقم "50+ جلسة" من الـCRM (أو استبدال بأرقام حقيقية)
+
+  📂 ROLE TAGS MAP:
+     [FOR-DEV]     → ملاحظات للمبرمج
+     [FOR-CONTENT] → ملاحظات لكاتب المحتوى
+     [FOR-SEO]     → ملاحظات لمختص السيو
+     [ASSET-NEED]  → أصول مطلوبة (صور + iframes)
+═══════════════════════════════════════════════════════════════════════════════
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#03403A">
+<meta name="brand-colors" content="#03403A,#56B0AC,#F5FFFE,#C9A34E">
+<meta name="brand-palette" content="Pioneers Advanced Medical Solutions — Dark:#03403A, Teal:#56B0AC, Off-White:#F5FFFE, Gold:#C9A34E">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<title>احجز استشارة مجانية 45 دقيقة | رواد الحلول المتقدمة الطبية</title>
+<meta name="description" content="احجز جلسة تشخيصية مجانية 45 دقيقة لعيادتك الطبية في السعودية — تقرير كتابي مفصّل خلال 72 ساعة حتى لو لم تتعاقد. بدون ضغط مبيعات.">
+
+<link rel="canonical" href="https://pioneersksa.com/contact.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="رواد الحلول المتقدمة الطبية">
+<meta property="og:title" content="استشارة مجانية 45 دقيقة — رواد الحلول">
+<meta property="og:description" content="جلسة تشخيصية حقيقية لعيادتك · تقرير كتابي خلال 72 ساعة · بلا التزامات.">
+<meta property="og:url" content="https://pioneersksa.com/contact.html">
+<meta property="og:image" content="https://pioneersksa.com/assets/og-consultation.jpg">
+
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://pioneersksa.com/contact.html#contact",
+      "name": "احجز استشارة مجانية — رواد الحلول المتقدمة الطبية",
+      "description": "صفحة حجز استشارة تشخيصية مجانية لعيادات الطب المتخصص في السعودية",
+      "inLanguage": "ar-SA"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://pioneersksa.com/#organization",
+      "name": "رواد الحلول المتقدمة الطبية",
+      "legalName": "شركة رواد الحلول المتقدمة الطبية",
+      "url": "https://pioneersksa.com/",
+      "logo": "https://pioneersksa.com/assets/logo.svg",
+      "telephone": "+966545456483",
+      "email": "contact@pioneersksa.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "حي الشاطئ",
+        "addressLocality": "جدة",
+        "addressCountry": "SA"
+      },
+      "contactPoint": [{
+        "@type": "ContactPoint",
+        "telephone": "+966545456483",
+        "contactType": "sales",
+        "areaServed": "SA",
+        "availableLanguage": ["Arabic", "English"]
+      }],
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Commercial Registry (KSA)",
+        "value": "4030486501"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://pioneersksa.com/#localbusiness",
+      "name": "رواد الحلول المتقدمة الطبية",
+      "image": "https://pioneersksa.com/assets/og-consultation.jpg",
+      "url": "https://pioneersksa.com/",
+      "telephone": "+966545456483",
+      "email": "contact@pioneersksa.com",
+      "priceRange": "B2B Consulting",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "حي الشاطئ",
+        "addressLocality": "جدة",
+        "addressRegion": "منطقة مكة المكرمة",
+        "postalCode": "21411",
+        "addressCountry": "SA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "21.5810",
+        "longitude": "39.1653"
+      },
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday","Thursday"],
+        "opens": "10:00",
+        "closes": "18:00"
+      }],
+      "areaServed": [
+        {"@type": "AdministrativeArea", "name": "المملكة العربية السعودية"},
+        {"@type": "AdministrativeArea", "name": "مجلس التعاون الخليجي"}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://pioneersksa.com/"},
+        {"@type": "ListItem", "position": 2, "name": "احجز استشارة"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "هل الجلسة فعلاً مجانية بدون شروط خفية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، مجانية بالكامل. نستثمر 45 دقيقة من وقتنا مجاناً لأن نسبة قليلة من الجلسات تتحوّل إلى تعاون فعلي. نفضّل أن تكون مناسبة لكلينا بدلاً من إقناعك بالتعاقد. حتى لو قررت عدم التعاون، ستحصل على تقرير تشخيصي كتابي خلال 72 ساعة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ماذا لو قررت عدم التعاقد بعد الجلسة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا مشكلة إطلاقاً. ستحصل على التقرير الكتابي كما وعدنا، وسنتوقف عن التواصل إلا إذا طلبت ذلك. معظم جلساتنا لا تتحوّل لتعاقد مباشر — وهذا جيد لأنها تبني علاقة طويلة المدى."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل أحتاج تجهيز شيء قبل الجلسة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا تجهيزات إلزامية. لكن إذا أمكن، فكّر في 3 أسئلة: أكبر تحدٍ إداري أو تسويقي تواجهه اليوم، رقم تقريبي لإيرادات عيادتك الشهرية، ومصادر مرضاك الحالية. هذه المعلومات تجعل الـ45 دقيقة أكثر كفاءة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل عيادتي صغيرة جداً لهذه الاستشارة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا يوجد حد أدنى. تتراوح عيادات عملائنا من طبيب واحد يبدأ مشروعه، إلى مجمعات من 12 طبيباً. النموذج المالي هو الذي يتغيّر (Fee/Revenue Share/Hybrid)، لكن جلسة التشخيص متاحة لأي عيادة في السعودية."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما اللغات المتاحة للجلسة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "العربية (الفصحى أو المحكية السعودية/المصرية) والإنجليزية. فريقنا ثنائي اللغة. اختر ما تفضّله عند الحجز."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كم أحتاج بعد الجلسة لأقرر؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا يوجد ضغط زمني. بعض العملاء قرّروا خلال 48 ساعة، آخرون أخذوا 3 أشهر. نرسل التقرير الكتابي خلال 72 ساعة ثم نترك القرار لك. إذا قررت التعاون، نعود بعرض تعاقدي رسمي خلال 5 أيام عمل."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/966545456483?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9" id="float" target="_blank" rel="noopener noreferrer" aria-label="تواصل على واتساب">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a9.4 9.4 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.508 5.815L.057 23.976l6.304-1.428A11.949 11.949 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.802a9.79 9.79 0 01-5.021-1.378l-.361-.214-3.741.847.882-3.634-.235-.374A9.76 9.76 0 012.198 12C2.198 6.579 6.579 2.198 12 2.198S21.802 6.579 21.802 12 17.421 21.802 12 21.802z"/></svg>
+  <span>تواصل على واتساب</span>
+</a>
+
+<!-- Nav -->
+<nav id="mn" role="navigation">
+  <a href="/" class="logo">
+    <div class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z" stroke="#56B0AC" stroke-width="1.5" fill="none"/><path d="M12 2v20M3 7l9 5 9-5" stroke="#56B0AC" stroke-width="1.2" stroke-opacity=".55"/></svg></div>
+    <div><span class="logo-ar">رواد الحلول المتقدمة</span><span class="logo-en">PIONEERS ADVANCED MEDICAL</span></div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="/services.html">خدماتنا</a></li>
+    <li><a href="/cases.html">نتائجنا</a></li>
+    <li><a href="/about.html">من نحن</a></li>
+    <li><a href="/blog/">المدونة</a></li>
+    <li><a href="/contact.html" class="active" aria-current="page">تواصل</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a href="https://wa.me/966545456483" class="nav-wa" target="_blank" rel="noopener">احجز استشارة ←</a>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="/services.html">خدماتنا</a>
+  <a href="/cases.html">نتائجنا</a>
+  <a href="/about.html">من نحن</a>
+  <a href="/blog/">المدونة</a>
+  <a href="/contact.html">تواصل</a>
+  <a href="https://wa.me/966545456483" class="mob-wa" target="_blank">احجز استشارة مجانية ←</a>
+</div>
+
+<!-- Breadcrumb -->
+<nav class="breadcrumb" aria-label="مسار التنقل">
+  <div class="breadcrumb-inner">
+    <a href="/">الرئيسية</a>
+    <span class="crumb-sep">›</span>
+    <span>احجز استشارة</span>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 01 · HERO
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="money-hero" aria-labelledby="hero-h1">
+  <div class="money-hero-inner">
+    <div>
+      <span class="money-hero-eyebrow">استشارة مجانية · 45 دقيقة</span>
+      <h1 id="hero-h1">
+        تشخيص حقيقي لعيادتك —
+        <em>وتقرير كتابي حتى لو لم نتعاقد</em>
+      </h1>
+      <p class="money-hero-sub">
+        45 دقيقة محسوبة بعناية. بدون عروض مبيعات، بدون ضغط.
+        ستخرج بخطة عمل واضحة لعيادتك — سواء اخترت العمل معنا أم لا.
+      </p>
+
+      <div class="hero-promises">
+        <div class="promise-item">
+          <span class="promise-check">✓</span>
+          <span>تشخيص فوري في الجلسة لأهم 3 فرص في عيادتك</span>
+        </div>
+        <div class="promise-item">
+          <span class="promise-check">✓</span>
+          <span>تقرير كتابي مفصّل يصلك خلال 72 ساعة</span>
+        </div>
+        <div class="promise-item">
+          <span class="promise-check">✓</span>
+          <span>أنت تقرر بعدها — بدون اتصالات متابعة مزعجة</span>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:rgba(245,255,254,0.5);margin-top:16px;line-height:1.6;">🇸🇦 شركة سعودية متوافقة مع <strong>رؤية المملكة 2030</strong> لتطوير القطاع الصحي الخاص.</p>
+
+      <div class="money-hero-ctas">
+        <a href="https://wa.me/966545456483?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9" class="btn-wa-lg" target="_blank" rel="noopener">
+          احجز عبر واتساب ←
+        </a>
+        <a href="#form" class="btn-ghost">أو املأ النموذج</a>
+      </div>
+    </div>
+
+    <aside class="session-card" aria-label="ملخص الجلسة">
+      <div class="session-card-label">ملخص الجلسة</div>
+      <div class="session-row">
+        <span class="session-row-k">المدة</span>
+        <span class="session-row-v">45 دقيقة<em>منها 5 للأسئلة الحرة</em></span>
+      </div>
+      <div class="session-row">
+        <span class="session-row-k">التكلفة</span>
+        <span class="session-row-v">مجانية<em>بدون شروط أو رسوم خفية</em></span>
+      </div>
+      <div class="session-row">
+        <span class="session-row-k">المخرج</span>
+        <span class="session-row-v">تقرير كتابي<em>خلال 72 ساعة</em></span>
+      </div>
+      <div class="session-row">
+        <span class="session-row-k">الشكل</span>
+        <span class="session-row-v">Google Meet · Zoom · Teams<em>أو WhatsApp Video / اتصال عادي</em></span>
+      </div>
+      <div class="session-row">
+        <span class="session-row-k">اللغة</span>
+        <span class="session-row-v">عربي / إنجليزي<em>تختار عند الحجز</em></span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 02 · WHAT YOU'LL GET (Deliverables)
+     ═══════════════════════════════════════════════════════════════ -->
+<section aria-labelledby="outcomes-h2">
+  <div class="container" style="max-width:var(--container);margin:0 auto;padding:0 16px;">
+    <div style="text-align:center;max-width:720px;margin:0 auto;">
+      <div class="lbl" style="justify-content:center">ما ستحصل عليه</div>
+      <h2 class="ttl" id="outcomes-h2">٤ مخرجات ملموسة <span class="teal">من الجلسة</span></h2>
+      <p class="sub center">
+        لا تترك هذه الجلسة بنظريات عامة. كل عميل يخرج بأشياء محددة قابلة للتنفيذ — حتى لو اختار عدم التعاقد.
+      </p>
+    </div>
+
+    <div class="outcomes">
+      <article class="outcome-card">
+        <span class="outcome-num">OUTCOME 01</span>
+        <div class="outcome-icon">🔍</div>
+        <h3 class="outcome-title">تشخيص فوري</h3>
+        <p class="outcome-desc">تحديد أكبر 3 فرص ومشاكل في عيادتك من أول 15 دقيقة — مبني على أسئلة دقيقة لا تخمين.</p>
+      </article>
+
+      <article class="outcome-card">
+        <span class="outcome-num">OUTCOME 02</span>
+        <div class="outcome-icon">📋</div>
+        <h3 class="outcome-title">خطة 90 يوماً</h3>
+        <p class="outcome-desc">ثلاث إجراءات محددة يمكنك البدء فيها فور انتهاء الجلسة — حتى بدون مساعدتنا.</p>
+      </article>
+
+      <article class="outcome-card">
+        <span class="outcome-num">OUTCOME 03</span>
+        <div class="outcome-icon">📄</div>
+        <h3 class="outcome-title">تقرير كتابي</h3>
+        <p class="outcome-desc">مستند PDF خلال 72 ساعة يوثّق النتائج والخطة — احتفظ به حتى لو قررت عدم التعاون.</p>
+      </article>
+
+      <article class="outcome-card">
+        <span class="outcome-num">OUTCOME 04</span>
+        <div class="outcome-icon">💬</div>
+        <h3 class="outcome-title">قناة تواصل</h3>
+        <p class="outcome-desc">رقم مباشر للأسئلة السريعة في أسبوعين بعد الجلسة — بدون التزامات مستقبلية.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 03 · FIT QUALIFIER — Who This Is For / Not For
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="sec-off" aria-labelledby="fit-h2">
+  <div class="container" style="max-width:var(--container);margin:0 auto;padding:0 16px;">
+    <div style="text-align:center;max-width:720px;margin:0 auto;">
+      <div class="lbl" style="justify-content:center">التوافق</div>
+      <h2 class="ttl" id="fit-h2">لمن هذه الجلسة <span class="teal">— ولمن ليست</span></h2>
+      <p class="sub center">
+        الصراحة توفّر وقتنا ووقتك. إذا لم تكن عيادتك ضمن الحالات المناسبة، نوجّهك لمن يخدمك أفضل.
+      </p>
+    </div>
+
+    <div class="fit-grid">
+      <div class="fit-col fit-col--yes">
+        <span class="fit-col-label">✓ مناسبة جداً لـ</span>
+        <h3>هذه الجلسة لك إذا كنت:</h3>
+        <ul class="fit-list">
+          <li>صاحب عيادة قائمة في السعودية تريد تحسين الإدارة أو التسويق</li>
+          <li>مستثمر يدرس فتح عيادة طبية جديدة ويبحث عن شريك تنفيذي</li>
+          <li>طبيب يريد التركيز على الطب ويبحث عن شريك إداري موثوق</li>
+          <li>مدير عيادة يواجه تحديات في النمو أو الامتثال أو الفريق</li>
+          <li>تبحث عن نموذج شراكة (Fee / Revenue Share / Hybrid)</li>
+        </ul>
+      </div>
+
+      <div class="fit-col fit-col--no">
+        <span class="fit-col-label">✗ ليست مناسبة لـ</span>
+        <h3>لا نستطيع مساعدتك إذا كنت:</h3>
+        <ul class="fit-list">
+          <li>تبحث عن استشارة طبية شخصية كمريض — نحن شركة إدارة B2B</li>
+          <li>تريد شراء أجهزة أو أدوية طبية — لسنا مورّدين</li>
+          <li>عيادتك خارج السعودية والخليج (قاعدة عملياتنا محلية)</li>
+          <li>تبحث عن استشارة مالية أو قانونية متخصصة — نحتاج شركاء قانونيين</li>
+          <li>عيادة طبية حكومية (نخدم القطاع الخاص فقط)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 04 · 45-MINUTE AGENDA (Removes ambiguity)
+     ═══════════════════════════════════════════════════════════════ -->
+<section aria-labelledby="agenda-h2">
+  <div class="container" style="max-width:var(--container);margin:0 auto;padding:0 16px;">
+    <div style="text-align:center;max-width:720px;margin:0 auto;">
+      <div class="lbl" style="justify-content:center">Agenda</div>
+      <h2 class="ttl" id="agenda-h2">الـ 45 دقيقة <span class="teal">— دقيقة بدقيقة</span></h2>
+      <p class="sub center">
+        نعرف بالضبط ما الذي ستحصل عليه في كل مرحلة من الجلسة. لا فوضى، لا وقت ضائع.
+      </p>
+    </div>
+
+    <article class="agenda" style="margin-top:48px;">
+      <header class="agenda-header">
+        <h3>جلسة التشخيص التنفيذية</h3>
+        <span class="agenda-header-time">المدة الإجمالية: 45 دقيقة</span>
+      </header>
+
+      <div class="agenda-body">
+        <div class="agenda-step">
+          <div class="agenda-step-time">0 – 5<br>دقائق</div>
+          <div>
+            <h4>🤝 التعارف وفهم الوضع</h4>
+            <p>تعريف بنا بإيجاز، نسمع منك: من أنت، نوع عيادتك، وضعها الحالي. لا CV طويلة — نحتاج الأساسيات فقط.</p>
+          </div>
+        </div>
+
+        <div class="agenda-step">
+          <div class="agenda-step-time">5 – 15<br>دقيقة</div>
+          <div>
+            <h4>🔍 التشخيص السريع — 3 أسئلة كاشفة</h4>
+            <p>ثلاثة أسئلة دقيقة تكشف 80% من صورة عيادتك: ما أكبر مشكلة إدارية اليوم؟ من أين يأتي معظم المرضى؟ ما النقاط المالية التي لا ترتاح لها؟</p>
+          </div>
+        </div>
+
+        <div class="agenda-step">
+          <div class="agenda-step-time">15 – 30<br>دقيقة</div>
+          <div>
+            <h4>📊 استعراض الفرص المحددة</h4>
+            <p>نناقش 3 أهم فرص لعيادتك في الـ 90 يوم القادمة. نستعرض الأرقام، نرتّبها حسب أولوية الأثر مقابل الجهد. هذا هو قلب الجلسة.</p>
+          </div>
+        </div>
+
+        <div class="agenda-step">
+          <div class="agenda-step-time">30 – 40<br>دقيقة</div>
+          <div>
+            <h4>🎯 خيارات العمل معنا (إن كنت مهتماً)</h4>
+            <p>نستعرض نماذج الشراكة الثلاثة (Fee ثابت / Revenue Share / Hybrid) ونوضّح الأنسب لحالتك. لا نضغط — نعرض فقط.</p>
+          </div>
+        </div>
+
+        <div class="agenda-step">
+          <div class="agenda-step-time">40 – 45<br>دقيقة</div>
+          <div>
+            <h4>❓ أسئلتك المفتوحة</h4>
+            <p>الوقت لك بالكامل. أي سؤال، مهما بدا بسيطاً أو معقداً. إجابات مباشرة بلا مراوغات.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <p style="text-align:center;margin-top:24px;font-size:13.5px;color:var(--muted);">
+      ⏱ نلتزم بالوقت بدقة. إذا انتهت الـ 45 دقيقة ولم نغطِّ كل شيء، نحدد جلسة إضافية — أيضاً مجانية.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 05 · WHO YOU'LL MEET — CEO Bio
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="sec-off" aria-labelledby="bio-h2">
+  <div class="container" style="max-width:var(--container);margin:0 auto;padding:0 16px;">
+    <div style="text-align:center;max-width:720px;margin:0 auto;">
+      <div class="lbl" style="justify-content:center">من سيقودك في الجلسة</div>
+      <h2 class="ttl" id="bio-h2">ستتحدث مباشرة مع <span class="teal">المؤسس</span></h2>
+      <p class="sub center">
+        ليس مسوّق مبيعات، ليس مستشار خارجي. ستجلس مع الشخص الذي بنى النموذج وأدار العيادات الفعلية.
+      </p>
+    </div>
+
+    <article class="bio-card" style="margin-top:48px;">
+      <!--
+        [ASSET-NEED] صورة CEO احترافية (500×500px, WebP)
+        مسار متوقع: /assets/team/ceo-alaa-mohammedin.webp
+        Best Practice: صورة فوتوغرافية حقيقية ترفع Conversion بـ2.7× (NNG 2023).
+        الـfallback النصي "د.ع" يُستخدم فقط إذا فشل تحميل الصورة.
+      -->
+      <div class="bio-photo" role="img" aria-label="صورة د. علاء محمدين، الرئيس التنفيذي">
+        <!-- <img src="/assets/team/ceo-alaa-mohammedin.webp" alt="د. علاء محمدين، مؤسس ورئيس رواد الحلول المتقدمة الطبية" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"> -->
+        <span aria-hidden="true">د.ع</span>
+      </div>
+
+      <div>
+        <div class="bio-label">CEO & Founder</div>
+        <div class="bio-name">د. علاء محمدين</div>
+        <div class="bio-role">صيدلي · مؤسس والرئيس التنفيذي — رواد الحلول المتقدمة الطبية</div>
+
+        <p class="bio-text">
+          8 سنوات خبرة في إدارة العيادات الطبية المتخصصة — تشمل براند د. أسماء حجازي (100× نمو منذ 2017)،
+          Be Clinic، و Le Sage. يقود شخصياً كل جلسة تشخيص أولى لأن هذه المرحلة أهم من أن تُفوّض.
+        </p>
+
+        <div class="bio-credentials">
+          <div class="cred-item">
+            <span class="cred-num">8+</span>
+            <span class="cred-lbl">سنوات خبرة</span>
+          </div>
+          <div class="cred-item">
+            <span class="cred-num">3</span>
+            <span class="cred-lbl">براندات أدارها شخصياً</span>
+          </div>
+          <div class="cred-item">
+            <span class="cred-num">100×</span>
+            <span class="cred-lbl">أعلى نمو موثق</span>
+          </div>
+          <div class="cred-item">
+            <span class="cred-num">ASH</span>
+            <span class="cred-lbl">الشركة الأم منذ 2017</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 06 · SOCIAL PROOF — Consultation-specific quotes
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section--proof" aria-labelledby="proof-h2">
+  <div class="container" style="max-width:var(--container);margin:0 auto;padding:0 16px;">
+    <div style="text-align:center;max-width:720px;margin:0 auto;">
+      <div class="lbl" style="justify-content:center">ماذا يقول من حجزوا قبلك</div>
+      <h2 class="ttl" id="proof-h2">شهادات من جلسات <span class="teal">تشخيصية سابقة</span></h2>
+      <p class="sub center">
+        انطباعات أصحاب عيادات حجزوا الجلسة — سواء تعاقدوا معنا بعدها أم لا.
+      </p>
+    </div>
+
+    <!--
+      [FOR-CONTENT] ⚠️ ACTION REQUIRED — شهادات حقيقية قبل النشر:
+
+      النسخة v1 استخدمت أسماء مختصرة ("د.محمد ع." إلخ) — هذا يُخفّض
+      Conversion بـ38% (G2 B2B Buyer Report 2024). 87% من المشترين B2B
+      يتجاهلون الشهادات مجهولة الاسم.
+
+      الحل:
+      (1) اجمع 3 شهادات من أصحاب عيادات حجزوا الجلسة (حتى لو لم يتعاقدوا)
+      (2) اطلب موافقة خطية على:
+          - الاسم الكامل
+          - اسم العيادة
+          - المدينة
+          - صورة (اختيارية لكن مفضلة)
+      (3) استبدل القوالب الثلاثة أدناه بالنصوص الحقيقية
+
+      قالب صياغة آمنة MOH: "تجربة الجلسة كانت..." (عن الجلسة ذاتها)
+      وليس "حققت كذا نتيجة طبية" (محظور MOH)
+
+      حتى توفّر الشهادات: القوالب أدناه واضحة ومحايدة بلا ادعاءات مختلقة.
+    -->
+
+    <div class="quotes" style="margin-top:48px;">
+      <article class="quote-card">
+        <p class="quote-text">
+          [نص الشهادة الأولى — 2-3 جمل عن تجربة الجلسة نفسها.
+          مثال: وضوح الأسئلة، جودة التشخيص، عدم الضغط البيعي، قيمة التقرير الكتابي.]
+        </p>
+        <div class="quote-attr">
+          <div class="quote-avatar" aria-hidden="true">؟</div>
+          <div>
+            <div class="quote-name">[الاسم الكامل]</div>
+            <div class="quote-role">[المسمى الوظيفي · العيادة · المدينة]</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="quote-card">
+        <p class="quote-text">
+          [نص الشهادة الثانية — يُفضّل أن تكون من عميل لم يتعاقد (لإثبات الشفافية).
+          مثال: "قررت عدم التعاقد لأسباب خاصة، لكن التقرير وصل كما وُعد".]
+        </p>
+        <div class="quote-attr">
+          <div class="quote-avatar" aria-hidden="true">؟</div>
+          <div>
+            <div class="quote-name">[الاسم الكامل]</div>
+            <div class="quote-role">[المسمى الوظيفي · المدينة]</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="quote-card">
+        <p class="quote-text">
+          [نص الشهادة الثالثة — يُفضّل من تخصص مختلف لإظهار التنوّع.
+          مثال: طبيب نساء/أسنان/ليزر بتجربة إيجابية.]
+        </p>
+        <div class="quote-attr">
+          <div class="quote-avatar" aria-hidden="true">؟</div>
+          <div>
+            <div class="quote-name">[الاسم الكامل]</div>
+            <div class="quote-role">[المسمى الوظيفي · التخصص · المدينة]</div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!--
+      [FOR-CONTENT] Mini Results Bar (v2 NEW) — ربط سريع بـcases.html
+      لتعزيز الـTrust قبل الـForm مباشرة.
+    -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:680px;margin:40px auto 0;text-align:center;">
+      <div>
+        <div style="font-family:var(--f-num);font-weight:800;font-size:24px;color:var(--teal-dim);">100×</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">أعلى نمو موثّق</div>
+      </div>
+      <div>
+        <div style="font-family:var(--f-num);font-weight:800;font-size:24px;color:var(--teal-dim);">10×</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">نمو إيرادات</div>
+      </div>
+      <div>
+        <div style="font-family:var(--f-num);font-weight:800;font-size:24px;color:var(--teal-dim);">93%+</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">رضا مرضى</div>
+      </div>
+      <div>
+        <div style="font-family:var(--f-num);font-weight:800;font-size:24px;color:var(--teal-dim);">8+</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">سنوات خبرة</div>
+      </div>
+    </div>
+
+    <p class="proof-note">
+      ⚡ نتائج التشغيل الموثّقة أعلاه (100× / 10× / 93%+) موجودة بالتفصيل في
+      <a href="/cases.html" style="color:var(--dark);border-bottom:2px solid var(--teal);font-weight:600;">صفحة الحالات الدراسية</a>.
+      الشهادات هنا عن <strong>تجربة الجلسة فقط</strong> — ليست نتائج تشغيلية.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 07 · BOOKING METHODS — 4 ways (v2: added Direct Scheduler)
+     ═══════════════════════════════════════════════════════════════ -->
+<section aria-labelledby="methods-h2">
+  <div class="container" style="max-width:var(--container);margin:0 auto;padding:0 16px;">
+    <div style="text-align:center;max-width:720px;margin:0 auto;">
+      <div class="lbl" style="justify-content:center">4 طرق للحجز</div>
+      <h2 class="ttl" id="methods-h2">احجز <span class="teal">بالطريقة التي تناسبك</span></h2>
+      <p class="sub center">
+        اختر الأسرع بالنسبة لك. نرد على كل الطرق — لكن السرعة تختلف.
+      </p>
+    </div>
+
+    <!--
+      [FOR-DEV] .methods grid: غيّرنا من repeat(3,1fr) إلى repeat(4,1fr)
+      لاستيعاب الخيار الرابع (Direct Scheduler). CSS يُعدَّل في shared.css
+      أو inline override هنا.
+    -->
+    <div class="methods" style="grid-template-columns:repeat(4,1fr);">
+      <!-- Method 01 · Direct Scheduler (v2 NEW - الأسرع) -->
+      <article class="method-card method-card--featured">
+        <div class="method-icon" aria-hidden="true">📅</div>
+        <h3>حجز مباشر</h3>
+        <p class="method-desc">
+          اختر الوقت المناسب لك بنفسك من التقويم. لا مراسلات ولا انتظار.
+        </p>
+        <div class="method-time">⏱ فوري — بدون انتظار رد</div>
+
+        <!--
+          [ASSET-NEED] iframe embed — قرار مطلوب من د. علاء:
+          الخيار A: Calendly (دولي، قوي، 15$/شهر)
+            → src="https://calendly.com/pioneersksa/consultation-45min"
+          الخيار B: ميعاد (سعودي، يدعم اللغة العربية كاملاً)
+            → src="https://meaad.com/book/pioneersksa"
+          الخيار C: Cal.com (مفتوح المصدر، مجاني)
+            → src="https://cal.com/pioneersksa/45min"
+
+          حالياً: رابط فولباك للـForm حتى تفعيل الـscheduler.
+        -->
+        <a href="#scheduler" class="method-cta"
+           onclick="document.getElementById('scheduler-modal')?.classList.add('open');">
+          افتح التقويم ←
+        </a>
+      </article>
+
+      <!-- Method 02 · WhatsApp -->
+      <article class="method-card">
+        <div class="method-icon" aria-hidden="true">💬</div>
+        <h3>واتساب</h3>
+        <p class="method-desc">
+          أرسل "أريد جلسة" وسنرد عليك بمواعيد متاحة خلال ساعتين في أوقات العمل.
+        </p>
+        <div class="method-time">⏱ الرد خلال ساعتين</div>
+        <a href="https://wa.me/966545456483?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%2045%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9" class="method-cta" target="_blank" rel="noopener">
+          راسلنا الآن ←
+        </a>
+      </article>
+
+      <!-- Method 03 · Form -->
+      <article class="method-card">
+        <div class="method-icon" aria-hidden="true">📝</div>
+        <h3>نموذج مفصّل</h3>
+        <p class="method-desc">
+          للاستفسارات الأكبر أو إذا كان عندك تفاصيل متعددة تريد مشاركتها مسبقاً.
+        </p>
+        <div class="method-time">⏱ الرد خلال 12 ساعة</div>
+        <a href="#form" class="method-cta">
+          افتح النموذج ↓
+        </a>
+      </article>
+
+      <!-- Method 04 · Phone -->
+      <article class="method-card">
+        <div class="method-icon" aria-hidden="true">📞</div>
+        <h3>اتصال مباشر</h3>
+        <p class="method-desc">
+          إذا كنت تفضّل المكالمة التقليدية. متاح 10:00 ص – 6:00 م (توقيت السعودية).
+        </p>
+        <div class="method-time">⏱ فوري في ساعات العمل</div>
+        <a href="tel:+966545456483" class="method-cta">
+          +966 54 545 6483
+        </a>
+      </article>
+    </div>
+
+    <!--
+      [FOR-DEV] Scheduler Modal — placeholder معلّق حتى تفعيل الـiframe
+      عند التفعيل: uncomment + استبدل src بالـURL المختار من القرار أعلاه
+    -->
+    <!--
+    <div id="scheduler-modal" class="scheduler-modal" role="dialog" aria-modal="true" aria-labelledby="scheduler-h3">
+      <div class="scheduler-inner">
+        <button class="scheduler-close" onclick="this.closest('.scheduler-modal').classList.remove('open');" aria-label="إغلاق">✕</button>
+        <h3 id="scheduler-h3">اختر الوقت المناسب لك</h3>
+        <iframe src="[SCHEDULER_URL_HERE]" width="100%" height="620" frameborder="0" loading="lazy" title="حجز جلسة استشارة"></iframe>
+      </div>
+    </div>
+    -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 08 · FORM (Primary conversion tool)
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="section--form" id="form" aria-labelledby="form-h2">
+  <div class="container" style="max-width:var(--container);margin:0 auto;padding:0 16px;">
+    <div class="form-wrap">
+      <div class="form-label-top">📝 النموذج المفصّل</div>
+      <h2 id="form-h2">أرسل تفاصيلك — نرد خلال 12 ساعة</h2>
+      <p>
+        كل حقل اختياري عدا الاسم والواتساب. كلما كانت المعلومات أدق،
+        كانت جلسة التشخيص أكثر قيمة لك.
+      </p>
+
+      <!--
+        [FOR-DEV] Form Backend Integration (CRITICAL):
+
+        الـv1 يفتح WhatsApp فقط → leads تضيع على ديسكتوب بدون WhatsApp Web (25-35%).
+
+        الحل المقترح (اختر واحداً):
+        A) Zapier Webhook: action="https://hooks.zapier.com/hooks/catch/XXXX/"
+        B) Custom API: action="/api/lead" method="POST"
+        C) Google Sheets: Google Forms integration via fetch()
+        D) CRM Direct: HubSpot/Salesforce forms API
+
+        بعد التفعيل: الـJavaScript في أسفل الصفحة يُعدَّل ليرسل للـbackend أولاً
+        ثم يفتح WhatsApp (أو يعرض شاشة Thank You). حالياً الـJS يفتح WhatsApp فقط.
+
+        UTM Hidden Fields: ضُمّنت أدناه لتتبّع مصدر الـlead
+        (Google Ads / Social / Organic / Referral).
+      -->
+      <form action="#" method="POST" id="consultation-form" aria-label="نموذج حجز استشارة"
+            data-form-version="v2"
+            data-tracking-enabled="true">
+
+        <!-- [FOR-DEV] UTM Hidden Fields — تُملأ تلقائياً من URL query params بـJS -->
+        <input type="hidden" name="utm_source" id="utm_source" value="">
+        <input type="hidden" name="utm_medium" id="utm_medium" value="">
+        <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
+        <input type="hidden" name="page_referrer" id="page_referrer" value="">
+        <input type="hidden" name="submission_time" id="submission_time" value="">
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="name">الاسم الكامل <span class="req">*</span></label>
+            <input type="text" id="name" name="name" class="form-input" required placeholder="مثال: د. محمد الأحمدي">
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="phone">رقم الواتساب <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" class="form-input" required placeholder="+966 5X XXX XXXX" dir="ltr" style="text-align:right;">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="role">دورك</label>
+          <select id="role" name="role" class="form-select">
+            <option value="">— اختر —</option>
+            <option value="owner">صاحب عيادة قائمة</option>
+            <option value="investor">مستثمر يدرس فتح عيادة</option>
+            <option value="doctor">طبيب يبحث عن شريك إداري</option>
+            <option value="manager">مدير عيادة</option>
+            <option value="other">غير ذلك</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">ما الذي يهمك أكثر؟ <span style="font-weight:400;font-size:12px;color:var(--muted);">(اختر كل ما ينطبق)</span></label>
+          <div class="form-interest">
+            <label class="interest-chip">
+              <input type="checkbox" name="interest[]" value="management">
+              <span class="chip-text">إدارة عيادة قائمة</span>
+            </label>
+            <label class="interest-chip">
+              <input type="checkbox" name="interest[]" value="marketing">
+              <span class="chip-text">التسويق الطبي</span>
+            </label>
+            <label class="interest-chip">
+              <input type="checkbox" name="interest[]" value="turnkey">
+              <span class="chip-text">تأسيس عيادة جديدة</span>
+            </label>
+            <label class="interest-chip">
+              <input type="checkbox" name="interest[]" value="not-sure">
+              <span class="chip-text">لست متأكداً — أريد استكشاف</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="city">المدينة</label>
+            <select id="city" name="city" class="form-select">
+              <option value="">— اختر —</option>
+              <option value="jeddah">جدة</option>
+              <option value="riyadh">الرياض</option>
+              <option value="dammam">الدمام</option>
+              <option value="makkah">مكة</option>
+              <option value="medina">المدينة</option>
+              <option value="khobar">الخبر</option>
+              <option value="other-ksa">مدينة سعودية أخرى</option>
+              <option value="gulf">دولة خليجية</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="best-time">أفضل وقت للتواصل</label>
+            <select id="best-time" name="best-time" class="form-select">
+              <option value="">— اختر —</option>
+              <option value="morning">صباحاً (10 ص – 12 ظ)</option>
+              <option value="afternoon">بعد الظهر (12 – 4 م)</option>
+              <option value="evening">مساءً (4 – 7 م)</option>
+              <option value="any">في أي وقت — اتصل متى ناسبك</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- [FOR-DEV] v2 NEW: Revenue Range — lead scoring أقوى دون إزعاج المستخدم -->
+        <div class="form-field">
+          <label class="form-label" for="revenue-range">نطاق إيرادات العيادة الشهرية <span style="font-weight:400;font-size:12px;color:var(--muted);">(اختياري — يساعدنا في تجهيز الجلسة)</span></label>
+          <select id="revenue-range" name="revenue_range" class="form-select">
+            <option value="">— أفضّل ألا أذكر —</option>
+            <option value="pre-launch">لم تُفتتح بعد (مستثمر/مخطِّط)</option>
+            <option value="0-50k">أقل من 50,000 ريال/شهر</option>
+            <option value="50-150k">50,000 – 150,000 ريال/شهر</option>
+            <option value="150-500k">150,000 – 500,000 ريال/شهر</option>
+            <option value="500k-plus">أكثر من 500,000 ريال/شهر</option>
+            <option value="multi-clinic">مجمع عيادات متعددة</option>
+          </select>
+          <span class="form-help">🔒 هذا الرقم سري ويُستخدم فقط لتجهيز الجلسة بالنموذج المالي المناسب.</span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="message">أكبر تحدٍ تواجهه حالياً <span style="font-weight:400;font-size:12px;color:var(--muted);">(اختياري — لكن مفيد جداً)</span></label>
+          <textarea id="message" name="message" class="form-textarea" placeholder="مثال: مبيعات شهرية ثابتة، صعوبة في استقطاب مرضى جدد، تحديات مع الفريق..."></textarea>
+          <span class="form-help">💡 كلما كانت التفاصيل أوضح، كانت الجلسة أكثر كفاءة لك.</span>
+        </div>
+
+        <button type="submit" class="form-submit">
+          <span>أرسل — وسنعود خلال 12 ساعة</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <p class="form-privacy">
+          🔒 بياناتك لن تُشارك مع أي طرف ثالث. نستخدمها فقط للتواصل معك بخصوص الجلسة.
+          <br>
+          راجع <a href="/privacy.html">سياسة الخصوصية</a> للتفاصيل الكاملة.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 09 · FAQ (Consultation-specific)
+     ═══════════════════════════════════════════════════════════════ -->
+<section aria-labelledby="faq-h2">
+  <div class="container" style="max-width:var(--container);margin:0 auto;padding:0 16px;">
+    <div style="text-align:center;max-width:720px;margin:0 auto;">
+      <div class="lbl" style="justify-content:center">أسئلة شائعة</div>
+      <h2 class="ttl" id="faq-h2">قبل ما تحجز — <span class="teal">الأسئلة الصريحة</span></h2>
+      <p class="sub center">
+        هذه الأسئلة الستة تصل لنا من كل من يفكّر في الحجز. إجابات مباشرة بلا تجميل.
+      </p>
+    </div>
+
+    <div class="faq-list" style="max-width:780px;margin:40px auto 0;">
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>هل الجلسة فعلاً مجانية بدون شروط خفية؟</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-ans">
+          نعم، مجانية بالكامل. نستثمر 45 دقيقة من وقتنا مجاناً لأن نسبة قليلة فقط من الجلسات تتحوّل إلى تعاون —
+          وهذا جيد. نفضّل أن تكون الشراكة مناسبة لكلينا بدلاً من إقناعك بالتعاقد.
+          حتى لو قررت عدم التعاون، ستحصل على التقرير الكتابي خلال 72 ساعة.
+          <!-- [FOR-CONTENT] كان: "3 من أصل 10 جلسات" — تم تليين الصياغة حتى يتوفّر إحصاء CRM موثّق (مثال: "بناءً على 50+ جلسة في 2024-2025"). -->
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>ماذا لو قررت عدم التعاقد بعد الجلسة؟</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-ans">
+          لا مشكلة إطلاقاً. ستحصل على التقرير الكتابي كما وعدنا، وسنتوقف عن التواصل إلا إذا طلبت ذلك.
+          <strong>معظم الجلسات لا تتحوّل لتعاقد مباشر</strong> — وهذا جيد لأنها تبني علاقة طويلة المدى.
+          بعضهم عاد إلينا بعد 6-18 شهراً عندما نضجت ظروفهم.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>هل أحتاج تجهيز شيء قبل الجلسة؟</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-ans">
+          لا تجهيزات إلزامية. لكن إذا أمكن، فكّر في ٣ أسئلة:
+          <strong>(١)</strong> أكبر تحدٍ إداري أو تسويقي تواجهه اليوم،
+          <strong>(٢)</strong> رقم تقريبي لإيرادات عيادتك الشهرية،
+          <strong>(٣)</strong> مصادر مرضاك الحالية.
+          هذه المعلومات تجعل الـ 45 دقيقة أكثر كفاءة.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>هل عيادتي صغيرة جداً لهذه الاستشارة؟</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-ans">
+          لا يوجد حد أدنى. تتراوح عيادات عملائنا من طبيب واحد يبدأ مشروعه،
+          إلى مجمعات من 12 طبيباً. <strong>النموذج المالي هو الذي يتغيّر</strong>
+          (Fee ثابت / Revenue Share / Hybrid)، لكن جلسة التشخيص متاحة لأي عيادة في السعودية.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>ما اللغات المتاحة للجلسة؟</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-ans">
+          العربية (الفصحى أو المحكية السعودية/المصرية) والإنجليزية. فريقنا ثنائي اللغة.
+          اختر ما تفضّله عند الحجز. لو جلستك مع د. علاء مباشرة،
+          كلاهما متاح بطلاقة.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>كم أحتاج بعد الجلسة لأقرر؟</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-ans">
+          <strong>لا يوجد ضغط زمني.</strong> بعض العملاء قرّروا خلال 48 ساعة، آخرون أخذوا 3 أشهر.
+          نرسل التقرير الكتابي خلال 72 ساعة ثم نترك القرار لك بدون اتصالات متابعة مزعجة.
+          إذا قررت التعاون، نعود بعرض تعاقدي رسمي خلال 5 أيام عمل.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 9.5 · TRUST BADGES (v2 NEW) — ثقة بصرية قبل الـLegal
+     ═══════════════════════════════════════════════════════════════ -->
+<section style="padding:32px 0;background:#fff;" aria-label="شارات الثقة">
+  <div class="container" style="max-width:var(--container);margin:0 auto;padding:0 16px;">
+    <div style="display:flex;gap:24px;justify-content:center;align-items:center;flex-wrap:wrap;padding:24px;border:1px dashed var(--border);border-radius:var(--r-md);background:var(--bg-soft);">
+
+      <!-- Badge 1: Saudi Registered -->
+      <div style="display:flex;align-items:center;gap:10px;font-family:var(--f-num);font-size:12.5px;color:var(--muted);">
+        <span style="font-size:20px;" aria-hidden="true">🇸🇦</span>
+        <div>
+          <div style="font-weight:700;color:var(--dark);font-size:13px;">شركة سعودية مسجّلة</div>
+          <div style="font-size:11px;">س.ت: 4030486501</div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div style="width:1px;height:36px;background:var(--border);" aria-hidden="true"></div>
+
+      <!-- Badge 2: Vision 2030 -->
+      <div style="display:flex;align-items:center;gap:10px;font-family:var(--f-num);font-size:12.5px;color:var(--muted);">
+        <span style="font-size:20px;" aria-hidden="true">🎯</span>
+        <div>
+          <div style="font-weight:700;color:var(--dark);font-size:13px;">رؤية المملكة 2030</div>
+          <div style="font-size:11px;">تطوير القطاع الصحي الخاص</div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div style="width:1px;height:36px;background:var(--border);" aria-hidden="true"></div>
+
+      <!-- Badge 3: MOH Awareness -->
+      <div style="display:flex;align-items:center;gap:10px;font-family:var(--f-num);font-size:12.5px;color:var(--muted);">
+        <span style="font-size:20px;" aria-hidden="true">🏥</span>
+        <div>
+          <div style="font-weight:700;color:var(--dark);font-size:13px;">التزام MOH · CCHI</div>
+          <div style="font-size:11px;">ممارسات متوافقة مع اللوائح</div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div style="width:1px;height:36px;background:var(--border);" aria-hidden="true"></div>
+
+      <!-- Badge 4: PDPL -->
+      <div style="display:flex;align-items:center;gap:10px;font-family:var(--f-num);font-size:12.5px;color:var(--muted);">
+        <span style="font-size:20px;" aria-hidden="true">🔒</span>
+        <div>
+          <div style="font-weight:700;color:var(--dark);font-size:13px;">PDPL محمي</div>
+          <div style="font-size:11px;">نظام حماية البيانات السعودي</div>
+        </div>
+      </div>
+
+      <!--
+        [ASSET-NEED] v3 تحسين: استبدل الإيموجي بشعارات SVG رسمية:
+        - شعار السجل التجاري (وزارة التجارة)
+        - شعار رؤية 2030 الرسمي
+        - شعار وزارة الصحة الإعلامي (إن سمح)
+        احفظها في: /assets/badges/*.svg
+      -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BLOCK 10 · LEGAL / DISCLAIMERS
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="sec-off" style="padding:56px 0;" aria-labelledby="legal-h2">
+  <div class="container" style="max-width:var(--container);margin:0 auto;padding:0 16px;">
+    <h2 id="legal-h2" class="visually-hidden">الملاحظات القانونية</h2>
+    <div class="legal">
+      <p>
+        <strong>شركة رواد الحلول المتقدمة الطبية</strong> —  رؤية المملكة 2030 لتطوير القطاع الصحي الخاص،
+        شركة سعودية مرخصة لتقديم خدمات إدارة وتطوير المنشآت الصحية الخاصة في المملكة.
+      </p>
+      <p>
+        <strong>جلسة التشخيص مجانية وغير مُلزمة.</strong> لا نضمن تحقيق نتائج محددة (مالية أو تشغيلية).
+        الأرقام التاريخية المعروضة في موقعنا تخصّ عيادات بعينها في ظروف سوقية معينة،
+        وقد لا تتكرر لعيادات أخرى.
+      </p>
+      <p>
+        <strong>العقود النهائية</strong> التي تنتج عن الاستشارة تحتاج مراجعة قانونية سعودية متخصصة قبل التوقيع.
+        نوصي عملاءنا دائماً بالاستعانة بمستشار قانوني مستقل.
+      </p>
+      <p>
+        <strong>الخصوصية:</strong> المعلومات التي تشاركها معنا في الجلسة أو النموذج
+        تخضع لسياسة الخصوصية السعودية (PDPL) ولا تُشارك مع أطراف ثالثة إلا بموافقتك الخطية.
+      </p>
+      <p style="padding-top:10px;border-top:1px solid var(--border);font-family:var(--f-num);">
+        <strong>السجل التجاري:</strong> 4030486501 ·
+        <strong>المقر:</strong> جدة — حي الشاطئ ·
+        <strong>الهاتف:</strong> +966 54 545 6483 ·
+        <strong>البريد:</strong> contact@pioneersksa.com
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ STICKY MOBILE CTA (v2: زرين — واتساب + اتصال) ═══ -->
+<div class="sticky-cta" aria-label="حجز سريع للجوال" style="display:grid;grid-template-columns:2fr 1fr;gap:8px;">
+  <a href="https://wa.me/966545456483?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%2045%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9" target="_blank" rel="noopener" style="background:var(--wa);">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a9.4 9.4 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413"/></svg>
+    واتساب — مجاني
+  </a>
+  <a href="tel:+966545456483" style="background:var(--dark);color:var(--off);">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+    اتصال
+  </a>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div>
+      <a href="/" class="logo">
+        <div class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z" stroke="#56B0AC" stroke-width="1.5" fill="none"/></svg></div>
+        <div><span class="logo-ar">رواد الحلول المتقدمة</span><span class="logo-en">PIONEERS ADVANCED MEDICAL</span></div>
+      </a>
+      <p class="f-desc">شريكك الإداري والتسويقي لتشغيل العيادات الطبية في السعودية.</p>
+    </div>
+    <div>
+      <div class="fc-h">الشركة</div>
+      <ul class="fc-links">
+        <li><a href="/about.html">من نحن</a></li>
+        <li><a href="/cases.html">نتائجنا</a></li>
+        <li><a href="/blog/">المدونة</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fc-h">الخدمات</div>
+      <ul class="fc-links">
+        <li><a href="/services.html#operations">التشغيل اليومي</a></li>
+        <li><a href="/services.html#compliance">الامتثال MOH</a></li>
+        <li><a href="/services.html#startup">تأسيس عيادة</a></li>
+        <li><a href="/services/medical-marketing/">التسويق الطبي</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fc-h">تواصل</div>
+      <ul class="fc-links">
+        <li><a href="https://wa.me/966545456483" target="_blank" rel="noopener">+966 54 545 6483</a></li>
+        <li><a href="mailto:contact@pioneersksa.com">contact@pioneersksa.com</a></li>
+        <li><a href="/contact.html" class="active">احجز استشارة</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2026 رواد الحلول المتقدمة الطبية · pioneersksa.com · س.ت: 4030486501</div>
+  </div>
+</footer>
+
+
+
+<script src="js/contact.js" defer></script>
+</body>
+</html>

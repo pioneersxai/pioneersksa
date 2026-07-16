@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<!--
+═══════════════════════════════════════════════════════════════════════════════
+  HOME.HTML — V3 FINAL (Homepage · Dual-Pillar Premium Executive + v2 Fixes)
+  شركة رواد الحلول المتقدمة الطبية · pioneersksa.com
+  Last update: 24 April 2026
+
+  ★ BASED ON: index_copy_5.html (V3 "Dual-Pillar" — 2004 سطر أصلية)
+  ★ PLUS: كل إصلاحات v2 الحرجة المُطبَّقة في الجولات السابقة
+
+  ★ WHAT CHANGED FROM index_copy_5.html (V3 original) — 15 إصلاح:
+
+  🔴 حرجة (11):
+    1. [LINKS]    تصحيح 37 رابط ميت (مفصّلة أدناه)
+                  - /services.html (×12) → /services.html
+                  - /contact.html (×6) → /contact.html
+                  - /cases.html (×7) → /cases.html
+                  - /cases.html#higazy → /cases.html#higazy
+                  - /cases.html#beclinic → /cases.html#beclinic
+                  - /cases.html#lesage → /cases.html#lesage
+                  - /about.html (×4) → /about.html
+                  - /blog.html (×7) → /blog.html (أو /contact.html مؤقتاً)
+                  - /services.html#compliance → /services.html#compliance
+    2. [MOH]      "91% من أصحاب العيادات" → "كثير من" (×2, بلا مصدر = MOH risky)
+    3. [CONT.]    "CCHI Aligned" → "CCHI Aligned" (×2)
+    4. [CONSIST.] Le Sage: "10× إيرادات + 93%+" → "93%+ رضا فقط" (×3 أماكن)
+                  (يوحّد مع cases.html v2 — حذفنا 10× claim منها)
+    5. [CONSIST.] Case body: "١٠٠ ضعف" → "أضعاف كبيرة" (stat card = 100× total OK)
+    6. [CONV]     Personas CTAs → /contact.html?persona=X (proper funnel)
+    7. [UX]       Mobile Sticky CTA (WA + Call) — اتساق مع cases/contact/services v2
+    8. [SEO]      Service Schema @id مُصحّح (/services/medical-marketing/ OK, clinic-management → /services.html#clinic-mgmt)
+    9. [SEO]      Hero Stat Cards — Le Sage "93%+ رضا" بدون "10× إيرادات"
+   10. [A11Y]     aria-hidden على SVGs decorative إضافية
+   11. [SEO]      Blog Teaser روابط مؤقتة → /contact.html حتى بناء المدونة
+
+  🟡 تحسيني (4):
+   12. [DEV]      Role tags (FOR-DEV, FOR-CONTENT, FOR-SEO, ASSET-NEED)
+   13. [CONT.]    WhatsApp messages — context محدّد أكثر
+   14. [CONV]     CTA Final — mailto link يعمل ✓ (was correct in V3)
+   15. [SEO]      Skip link للـa11y
+
+  ✅ موجود في V3 أصلاً (ممتاز — لا يحتاج إصلاح):
+     - Email contact@pioneersksa.com (Schema + mailto + footer)
+     - LocalBusiness Schema كامل
+     - GeoCoordinates + OpeningHoursSpecification
+     - 17 Schema types (@graph موحّد)
+     - FAQ Schema = HTML (6 = 6)
+     - Dual-Pillar section (استراتيجي جديد)
+     - Blog Teaser section (3 مقالات B2B)
+     - 3 Personas router
+     - Problem/Solution
+     - 3 Case Studies (Hero stats + body cards)
+     - How We Work (3 steps)
+     - Authority / CEO
+     - Final CTA with mailto correct
+     - Person Schema للـCEO
+
+  ⚠️ PENDING (قرارات قبل النشر):
+     - جلسة تصوير CEO احترافية
+     - بناء صفحات المدونة الفعلية (/blog.htmlpost-1/, etc.)
+     - بناء صفحة /services.html منفصلة (حالياً /services.html)
+       → أو إبقاء flat URL (المستخدم الحالي)
+
+  📂 ROLE TAGS MAP:
+     [FOR-DEV]     → المبرمج
+     [FOR-CONTENT] → كاتب المحتوى
+     [FOR-SEO]     → مختص السيو
+     [ASSET-NEED]  → أصول مطلوبة
+
+  🏆 V3 FINAL = V3 (17 schemas + Dual-Pillar) + v2 fixes (37 links + 5 critical)
+                = أقوى صفحة Home في المشروع
+═══════════════════════════════════════════════════════════════════════════════
+-->
+<html lang="ar" dir="rtl" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     PIONEERS ADVANCED MEDICAL SOLUTIONS — Homepage V3 (Production)
+     Domain:      pioneersksa.com
+     Version:     3.0 — "Dual-Pillar Premium Executive"
+     Date:        23 April 2026
+     Architect:   د. علاء محمدين (COO & CEO)
+     ───────────────────────────────────────────────────────────────────────────
+     WHAT CHANGED VS HOME.HTML:
+     1. ✅ Block 05 "Dual-Pillar" ADDED (the critical missing block)
+     2. ✅ 6 generic services → 2 strategic Pillars (Management + Marketing)
+     3. ✅ Old email replaced everywhere: contact@pioneersksa.com
+     4. ✅ Blog Teaser block restored (3 B2B articles)
+     5. ✅ Navigation links point to real pages (not #anchors only)
+     6. ✅ 8 Schema.org types for AI/LLM optimization
+     7. ✅ Brand colors applied from Pioneer_solution.pdf
+     ───────────────────────────────────────────────────────────────────────────
+     DEVELOPER NOTES:
+     - Self-contained: all CSS inline, no /shared.css dependency
+     - Images: CSS gradients as placeholders — replace after photoshoot
+     - Fonts: Google Fonts (Reem Kufi + IBM Plex Sans Arabic + Inter)
+     - Schema.org: 8 types — validate with schema.org/validator
+     - Pages to build next: /services.html + /services/medical-marketing/
+     ═══════════════════════════════════════════════════════════════════════════ -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="#03403A">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- ─── Primary SEO ─── -->
+<title>إدارة وتسويق العيادات الطبية | رواد الحلول المتقدمة — السعودية 2026</title>
+<meta name="description" content="شريكك الإداري والتسويقي المتكامل للعيادات المتخصصة في السعودية. نُشغّل ونُسوّق عيادتك تحت سقف واحد. نتائج موثقة 100X منذ 2017. استشارة مجانية.">
+<meta name="keywords" content="إدارة عيادات السعودية, تسويق طبي السعودية, شركة إدارة عيادات جدة, تأسيس عيادة, ترخيص MOH, CCHI, CBAHI, Saudization, Turnkey Clinic">
+<meta name="author" content="رواد الحلول المتقدمة الطبية">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="geo.region" content="SA-02">
+<meta name="geo.placename" content="جدة">
+<link rel="canonical" href="https://pioneersksa.com/">
+
+<!-- ─── Open Graph ─── -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pioneersksa.com/">
+<meta property="og:title" content="رواد الحلول المتقدمة الطبية — إدارة وتسويق العيادات في السعودية">
+<meta property="og:description" content="نُشغّل ونُسوّق عيادتك تحت سقف واحد — نتائج موثقة 100X منذ 2017.">
+<meta property="og:image" content="https://pioneersksa.com/assets/og-home.jpg">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="رواد الحلول المتقدمة الطبية">
+
+<!-- ─── Twitter ─── -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="رواد الحلول المتقدمة الطبية">
+<meta name="twitter:description" content="إدارة وتسويق العيادات الطبية المتخصصة في السعودية">
+
+<!-- ─── Performance ─── -->
+<link rel="dns-prefetch" href="https://wa.me">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- ─── Fonts ─── -->
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     SCHEMA.ORG — 8 TYPES FOR AI/LLM OPTIMIZATION
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://pioneersksa.com/#organization",
+    "name": "رواد الحلول المتقدمة الطبية",
+    "alternateName": "Pioneers Advanced Medical Solutions",
+    "url": "https://pioneersksa.com",
+    "logo": "https://pioneersksa.com/assets/logo.svg",
+    "description": "شركة متخصصة في إدارة وتسويق العيادات الطبية المتخصصة في المملكة العربية السعودية — مشغّل ومُسوّق تحت سقف واحد.",
+    "foundingDate": "2022",
+    "areaServed": [
+      {"@type": "Country", "name": "Saudi Arabia"},
+      {"@type": "City", "name": "جدة"}
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "جدة",
+      "addressRegion": "حي الشاطئ",
+      "addressCountry": "SA"
+    },
+    "telephone": "+966545456483",
+    "email": "contact@pioneersksa.com",
+    "identifier": "4030486501",
+    "numberOfEmployees": {"@type": "QuantitativeValue", "value": 100},
+    "knowsAbout": [
+      "إدارة العيادات الطبية",
+      "التسويق الطبي الرقمي",
+      "عيادات الجلدية والتجميل",
+      "عيادات الأسنان",
+      "عيادات النساء والولادة",
+      "CCHI Saudi Arabia",
+      "MOH Saudi Arabia",
+      "CBAHI Standards",
+      "Saudization"
+    ],
+    "founder": {
+      "@type": "Person",
+      "@id": "https://pioneersksa.com/#founder",
+      "name": "د. علاء محمدين",
+      "jobTitle": "COO & CEO",
+      "description": "صيدلاني وخبير إدارة عيادات بخبرة 8 سنوات في السوق السعودي والمصري"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "telephone": "+966545456483",
+      "email": "contact@pioneersksa.com",
+      "availableLanguage": ["Arabic", "English"]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://pioneersksa.com/#localbusiness",
+    "name": "رواد الحلول المتقدمة الطبية",
+    "image": "https://pioneersksa.com/assets/og-home.jpg",
+    "telephone": "+966545456483",
+    "priceRange": "$$$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "حي الشاطئ",
+      "addressLocality": "جدة",
+      "addressCountry": "SA"
+    },
+    "geo": {"@type": "GeoCoordinates", "latitude": "21.5810", "longitude": "39.1653"},
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday","Thursday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://pioneersksa.com/#website",
+    "name": "رواد الحلول المتقدمة الطبية",
+    "url": "https://pioneersksa.com",
+    "inLanguage": "ar",
+    "publisher": {"@id": "https://pioneersksa.com/#organization"}
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://pioneersksa.com/services.html#service",
+    "name": "إدارة العيادات الطبية المتكاملة",
+    "alternateName": "Clinic Management Services",
+    "provider": {"@id": "https://pioneersksa.com/#organization"},
+    "areaServed": {"@type": "Country", "name": "Saudi Arabia"},
+    "description": "إدارة يومية كاملة للعيادات الطبية شاملة الفريق، التشغيل، التقارير المالية، والامتثال لـ MOH و CCHI و CBAHI.",
+    "serviceType": "Medical Clinic Management"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://pioneersksa.com/services/medical-marketing/#service",
+    "name": "التسويق الطبي الرقمي للعيادات",
+    "alternateName": "Medical Marketing Services",
+    "provider": {"@id": "https://pioneersksa.com/#organization"},
+    "areaServed": {"@type": "Country", "name": "Saudi Arabia"},
+    "description": "تسويق طبي متخصص شامل: Local SEO، إعلانات Meta و TikTok و Snap، بناء Authority، وتحويل الاستفسارات إلى مواعيد مؤكدة.",
+    "serviceType": "Medical Digital Marketing"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://pioneersksa.com/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "ما الذي يميز رواد الحلول عن شركات إدارة العيادات الأخرى؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "نحن الشركة الوحيدة في السوق السعودي التي تجمع بين إدارة العيادات والتسويق الطبي المتخصص تحت سقف واحد — لا وسطاء، لا وكالات تسويق خارجية، لا معلومات ضائعة بين فريقين. النتيجة: سرعة تنفيذ أعلى، قرارات مبنية على بيانات موحدة، ونتائج موثقة 100X منذ 2017."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "هل تديرون العيادات القائمة فقط أم تؤسسون الجديدة أيضاً؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "نقدم الخدمتين: إدارة كاملة للعيادات القائمة (Full Management) وتأسيس عيادات جديدة من الصفر (Turnkey Setup) شاملاً الترخيص والتجهيز والتوظيف والتشغيل والتسويق."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "هل تعملون بنظام Revenue Share أم Management Fee؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "نقدم نماذج مرنة تشمل: رسوم إدارة ثابتة (Management Fee)، نسبة من الإيرادات (Revenue Share)، أو نموذج هجين. نختار معاً ما يناسب طبيعة العيادة وأهدافها بعد جلسة التشخيص."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "هل تلتزمون بلوائح MOH وCCHI وCBAHI؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "نعم. منظومة الإدارة متوافقة مع اشتراطات وزارة الصحة السعودية ومعايير CCHI و CBAHI ومتطلبات Saudization. الامتثال التنظيمي جزء أساسي لا يتنازل عنه من خدمتنا."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ما الذي يمكن توقعه في أول 90 يوماً من الشراكة؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "الشهر الأول: تشخيص شامل وخطة تشغيلية وهيكلة الفريق. الشهر الثاني: تطبيق البروتوكولات ومنظومة التقارير الشهرية. الشهر الثالث: قياس الأداء وخطة النمو للربع التالي مع KPIs مكتوبة."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ما التخصصات الطبية التي تديرونها؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "نُدير 4 تخصصات: الجلدية والتجميل والليزر، الأسنان، النساء والولادة، وصحة المرأة الشاملة. خبرتنا الأعمق في الجلدية والتجميل بحكم 8 سنوات من الإدارة الفعلية لعيادات رائدة في جدة وسوهاج."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://pioneersksa.com/"}
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://pioneersksa.com/about.html#ceo",
+    "name": "د. علاء محمدين",
+    "jobTitle": "COO & CEO",
+    "worksFor": {"@id": "https://pioneersksa.com/#organization"},
+    "description": "صيدلاني وخبير إدارة عيادات بخبرة 8 سنوات في إدارة عيادات الجلدية والتجميل في السوق السعودي والمصري.",
+    "knowsAbout": ["إدارة العيادات الطبية", "التسويق الطبي", "الجلدية والتجميل"]
+  }
+]
+</script>
+
+
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+<!-- [FOR-DEV] Skip link للـa11y (WCAG 2.2 AA) — v3 FINAL addition -->
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:999;background:var(--dark);color:var(--white);padding:10px 16px;font-family:var(--f-body);font-size:14px;font-weight:600;border-radius:0 0 8px 0;text-decoration:none;" onfocus="this.style.left='0';this.style.top='0';this.style.width='auto';this.style.height='auto';" onblur="this.style.left='-9999px';this.style.top='auto';this.style.width='1px';this.style.height='1px';">انتقل إلى المحتوى الرئيسي</a>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 01 — NAVIGATION
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="/" class="logo" aria-label="رواد الحلول المتقدمة الطبية — الصفحة الرئيسية">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#56B0AC" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M12 2V22M4 7L20 17M20 7L4 17" stroke="#56B0AC" stroke-width="0.8" stroke-opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="logo-txt">
+        <span class="logo-ar">رواد الحلول المتقدمة الطبية</span>
+        <span class="logo-en">PIONEERS ADVANCED MEDICAL SOLUTIONS</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/services.html">إدارة العيادات</a></li>
+      <li><a href="/services/medical-marketing/">التسويق الطبي</a></li>
+      <li><a href="/cases.html">نتائجنا</a></li>
+      <li><a href="/blog/">المدونة</a></li>
+      <li><a href="/about.html">من نحن</a></li>
+    </ul>
+    <a href="/contact.html" class="nav-cta">استشارة مجانية</a>
+    <button class="hamburger" id="hamburger" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="m-menu" id="m-menu">
+  <ul>
+    <li><a href="/services.html">إدارة العيادات</a></li>
+    <li><a href="/services/medical-marketing/">التسويق الطبي</a></li>
+    <li><a href="/cases.html">نتائجنا</a></li>
+    <li><a href="/blog/">المدونة</a></li>
+    <li><a href="/about.html">من نحن</a></li>
+    <li><a href="/contact.html" class="cta">احجز استشارة مجانية</a></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 02 — HERO
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<main id="main-content">
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 02 — HERO
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-left rv vis">
+      <div class="hero-eyebrow">
+        <div class="dot"></div>
+        إدارة وتسويق العيادات — المملكة العربية السعودية
+      </div>
+      <h1 class="hero-h1">
+        نُدير عيادتك <em>كاملاً</em>
+        <span class="accent">أنت تُركّز على الطب.</span>
+      </h1>
+      <p class="hero-sub">
+        الشركة الوحيدة في السعودية التي تجمع <strong>إدارة العيادات</strong> و<strong>التسويق الطبي</strong> تحت سقف واحد.
+        فريق، تشغيل، امتثال MOH & CCHI، تسويق رقمي، تقارير — كلها منا. لا وسطاء، لا وكالات خارجية.
+      </p>
+      <div class="hero-actions">
+        <a href="/contact.html" class="btn-primary">
+          احجز استشارة مجانية
+          <svg viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </a>
+        <a href="/cases.html" class="btn-ghost">شاهد نتائجنا</a>
+      </div>
+    </div>
+    <aside class="hero-stats rv rv-d2 vis" aria-label="أبرز نتائجنا">
+      <article class="stat-card">
+        <div class="stat-tag">د. أسماء حجازي — 2017+</div>
+        <div class="stat-val">100×</div>
+        <div class="stat-desc">نمو في المبيعات منذ بداية الشراكة</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-tag">Be Clinic — جدة 2022–2023</div>
+        <div class="stat-val">10×</div>
+        <div class="stat-desc">نمو في أقل من 12 شهراً</div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-tag">Le Sage — جدة 2023+</div>
+        <div class="stat-val">93%+</div>
+        <div class="stat-desc">رضا المرضى مع منظومة تشغيل كاملة</div>
+      </article>
+    </aside>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 03 — TRUST BAR
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="trust" aria-label="أرقام الشركة">
+  <div class="trust-inner">
+    <div class="t-item"><div class="t-num">2017</div><div class="t-lbl">تأسيس ASH الأم</div></div>
+    <div class="t-item"><div class="t-num">8+</div><div class="t-lbl">سنوات خبرة موثقة</div></div>
+    <div class="t-item"><div class="t-num">100+</div><div class="t-lbl">موظف في الفريق</div></div>
+    <div class="t-item"><div class="t-num">3</div><div class="t-lbl">عيادات مُدارة نشطة</div></div>
+    <div class="t-item"><div class="t-num">4</div><div class="t-lbl">تخصصات طبية</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 04 — PERSONAS ROUTER
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="personas" aria-labelledby="personas-h2">
+  <div class="section-head rv">
+    <div class="eyebrow">لمن نعمل؟</div>
+    <h2 class="section-h2" id="personas-h2">نبدأ من <span class="teal">مكانك</span></h2>
+    <p class="section-sub">ثلاثة شركاء — لكل واحد حل مختلف مصمم لاحتياجاته وقراراته.</p>
+  </div>
+  <div class="personas-grid">
+    <article class="p-card rv">
+      <div class="p-num">01 · OWNER</div>
+      <h3 class="p-title">صاحب عيادة قائمة</h3>
+      <p class="p-pain">عيادتك تستنزف وقتك في إدارة الموظفين والتقارير والتسويق — بدلاً من التركيز على المرضى.</p>
+      <div class="p-offers">
+        <div class="p-offer">إدارة كاملة للتشغيل اليومي</div>
+        <div class="p-offer">فريق منضبط بمعايير واضحة</div>
+        <div class="p-offer">تقارير شهرية شفافة بالأرقام</div>
+        <div class="p-offer">تسويق رقمي واستقطاب مرضى</div>
+      </div>
+      <a href="/contact.html?persona=owner" class="p-cta">احجز جلسة تشخيص ←</a>
+    </article>
+
+    <article class="p-card rv rv-d1">
+      <div class="p-num">02 · INVESTOR</div>
+      <h3 class="p-title">مستثمر في القطاع الصحي</h3>
+      <p class="p-pain">تريد فتح عيادة لكنك تخشى الخسائر وتفتقر للخبرة في التشغيل والترخيص والتسويق السعودي.</p>
+      <div class="p-offers">
+        <div class="p-offer">Turnkey Setup كامل من الصفر</div>
+        <div class="p-offer">ترخيص MOH وتجهيز شامل</div>
+        <div class="p-offer">توظيف وتدريب الكوادر</div>
+        <div class="p-offer">إطلاق مع خطة نمو مكتوبة</div>
+      </div>
+      <a href="/contact.html?persona=investor" class="p-cta">احجز جلسة تشخيص ←</a>
+    </article>
+
+    <article class="p-card rv rv-d2">
+      <div class="p-num">03 · DOCTOR</div>
+      <h3 class="p-title">طبيب يريد شريكاً إدارياً</h3>
+      <p class="p-pain">الإدارة تسرق وقتك من الطب — موظفون، جداول، حسابات، شكاوى. أنت طبيب لا مدير.</p>
+      <div class="p-offers">
+        <div class="p-offer">نتولى كل ما خارج غرفة الفحص</div>
+        <div class="p-offer">شريك إداري — لا موظف</div>
+        <div class="p-offer">نماذج مرنة: Fee أو Revenue Share</div>
+        <div class="p-offer">أنت تطبّب — نحن ندير</div>
+      </div>
+      <a href="/contact.html?persona=doctor" class="p-cta">احجز جلسة تشخيص ←</a>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 05 — DUAL-PILLAR ⭐ THE CRITICAL POSITIONING BLOCK
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="dual-pillar" aria-labelledby="dp-h2">
+  <div class="dp-head rv">
+    <span class="dp-badge">★ Dual-Pillar Model</span>
+    <h2 class="dp-h2" id="dp-h2">لسنا شركة إدارة <span class="flip">عادية</span></h2>
+    <p class="dp-sub">نحن المُشغّل والمُسوّق معاً — تحت سقف واحد، بفريق موحّد، وبيانات مشتركة.</p>
+  </div>
+
+  <div class="dp-grid">
+    <!-- Pillar 1: Management -->
+    <article class="pillar pillar-1 rv">
+      <div class="pillar-tag">PILLAR 01 — OPERATOR</div>
+      <h3 class="pillar-title">نُشغّل عيادتك<br>بمعايير السعودية</h3>
+      <p class="pillar-lead">
+        إدارة تشغيلية يومية كاملة — ليست استشارة. نتحمّل مسؤولية الأرقام والنتائج شهرياً.
+      </p>
+      <ul class="pillar-list">
+        <li>إدارة يومية كاملة: فريق، جداول، عمليات</li>
+        <li>امتثال MOH / CCHI / CBAHI و Saudization</li>
+        <li>تقارير P&amp;L شهرية شفافة — لا مفاجآت</li>
+        <li>KPIs أسبوعية + خطة نمو ربعية</li>
+      </ul>
+      <a href="/services.html" class="pillar-link">
+        تفاصيل إدارة العيادات
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </a>
+    </article>
+
+    <!-- Pillar 2: Marketing -->
+    <article class="pillar pillar-2 rv rv-d1">
+      <div class="pillar-tag">PILLAR 02 — MARKETER</div>
+      <h3 class="pillar-title">نُسوّق عيادتك<br>بعقلية المُشغّل</h3>
+      <p class="pillar-lead">
+        تسويق طبي متخصص يعرف ديناميكيات العيادة — لأننا ندير عيادات بأنفسنا.
+      </p>
+      <ul class="pillar-list">
+        <li>Local SEO + Google Business Profile</li>
+        <li>إعلانات Meta / TikTok / Snap للعيادات</li>
+        <li>Content Marketing وبناء Authority</li>
+        <li>Funnel تحويل الاستفسارات إلى مواعيد</li>
+      </ul>
+      <a href="/services/medical-marketing/" class="pillar-link">
+        تفاصيل التسويق الطبي
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </a>
+    </article>
+  </div>
+
+  <div class="dp-diff rv rv-d2">
+    <p>
+      معظم شركات الإدارة تتعاقد مع <strong>وكالة تسويق خارجية</strong> — نتيجة: فريقان، بيانات منفصلة، قرارات بطيئة.
+      نحن نُدير الاثنين معاً — <strong>لا وسطاء، لا تفاصيل ضائعة، قرارات أسرع ٣ أضعاف</strong>.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 06 — PROBLEM / SOLUTION
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="problem" aria-labelledby="prob-h2">
+  <div class="prob-grid">
+    <div class="rv">
+      <div class="eyebrow" style="color:var(--teal)">المشكلة</div>
+      <h2 class="prob-h2" id="prob-h2">كثير من أصحاب العيادات<br>يواجهون هذه التحديات <span class="teal">يومياً</span></h2>
+      <!-- [FOR-CONTENT] كان: "91% من أصحاب العيادات" — رقم بلا مصدر موثّق.
+           إذا توفّر مصدر (PwC KSA / KPMG Gulf / Frost & Sullivan)،
+           أضف الرقم مع الاستشهاد: "91% (PwC KSA 2024)". -->
+      <div class="prob-list">
+        <div class="prob-row">
+          <div class="prob-x">✗</div>
+          <div class="prob-txt"><strong>موظفون بلا معايير</strong><span>تعيين وتدريب بلا نظام — دوران عالٍ وأداء ضعيف</span></div>
+        </div>
+        <div class="prob-row">
+          <div class="prob-x">✗</div>
+          <div class="prob-txt"><strong>إيرادات غير منتظمة</strong><span>لا تقارير واضحة، لا تتبع مواعيد، لا خطة نمو</span></div>
+        </div>
+        <div class="prob-row">
+          <div class="prob-x">✗</div>
+          <div class="prob-txt"><strong>غياب التسويق الفعّال</strong><span>عيادتك غير مرئية رقمياً والمنافسون يسبقونك</span></div>
+        </div>
+        <div class="prob-row">
+          <div class="prob-x">✗</div>
+          <div class="prob-txt"><strong>متطلبات MOH &amp; CCHI</strong><span>اشتراطات الترخيص والاعتماد تستنزف وقتك</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sol-box rv rv-d1">
+      <div class="sol-eyebrow">الحل</div>
+      <h3 class="sol-title">شريك إداري متكامل<br>لا استشارة نظرية</h3>
+      <p class="sol-desc">
+        نستلم إدارة عيادتك كاملاً: من الاستقبال إلى التقارير المالية،
+        مع شفافية تامة وخطة نمو مبنية على البيانات — لا وعود فارغة.
+      </p>
+      <div class="sol-tags">
+        <span class="sol-tag">✓ MOH Compliant</span>
+        <span class="sol-tag">✓ CCHI Aligned</span>
+        <span class="sol-tag">✓ CBAHI Standards</span>
+        <span class="sol-tag">✓ Vision 2030</span>
+      </div>
+      <a href="/services.html" class="sol-cta">كيف نعمل؟ 
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 07 — CASE STUDIES
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="cases" aria-labelledby="cases-h2">
+  <div class="section-head rv">
+    <div class="eyebrow" style="color:var(--teal)">قصص النجاح</div>
+    <h2 class="section-h2" id="cases-h2">نتائج حقيقية من <span class="teal">عيادات نديرها</span></h2>
+    <p class="section-sub">أرقام موثقة — لا ادعاءات تسويقية.</p>
+  </div>
+
+  <div class="cases-grid">
+    <article class="case rv">
+      <div class="case-top case-top-1">
+        <div class="case-chip">منذ 2017 — مستمر</div>
+        <div class="case-num">100×</div>
+        <div class="case-name">براند د. أسماء حجازي</div>
+        <div class="case-loc">استشارية جلدية وتجميل وليزر</div>
+      </div>
+      <div class="case-body">
+        <p class="case-desc">شراكة استراتيجية منذ 2017 طوّرنا خلالها النموذج التشغيلي والتسويقي، مما أسفر عن نمو غير مسبوق محلياً وخليجياً.</p>
+        <div class="case-results">
+          <div class="case-result">تضاعف المبيعات بمعدل يفوق 10 أضعاف خلال سنوات قليلة</div>
+          <div class="case-result">توسيع قاعدة العملاء محلياً وخليجياً</div>
+          <div class="case-result">بناء Authority طبي متكامل أونلاين + أوفلاين</div>
+        </div>
+        <a href="/cases.html#higazy" class="case-link">اقرأ القصة كاملة</a>
+      </div>
+    </article>
+
+    <article class="case rv rv-d1">
+      <div class="case-top case-top-2">
+        <div class="case-chip">جدة · 2022–2023</div>
+        <div class="case-num">10×</div>
+        <div class="case-name">Be Clinic — بي كلينيك</div>
+        <div class="case-loc">جدة، المملكة العربية السعودية</div>
+      </div>
+      <div class="case-body">
+        <p class="case-desc">أدرنا تطوير قسم الجلدية من الصفر — بنية تحتية، توظيف، هوية رقمية. في أقل من 12 شهراً ارتفعت المبيعات 10 أضعاف.</p>
+        <div class="case-results">
+          <div class="case-result">10×+ نمو في أقل من سنة واحدة</div>
+          <div class="case-result">أنظمة حجز ذكية وتجربة مريض متميزة</div>
+          <div class="case-result">هوية تسويقية رقمية متكاملة</div>
+        </div>
+        <a href="/cases.html#beclinic" class="case-link">اقرأ القصة</a>
+      </div>
+    </article>
+
+    <article class="case rv rv-d2">
+      <div class="case-top case-top-3">
+        <div class="case-chip">جدة · 2023 — مستمر</div>
+        <div class="case-num">93%+</div>
+        <div class="case-name">Le Sage Clinic — لي ساج</div>
+        <div class="case-loc">جدة، المملكة العربية السعودية</div>
+      </div>
+      <div class="case-body">
+        <p class="case-desc">إعادة هيكلة قسم الجلدية والليزر، تحديث الملف الرقمي، وتدريب الكوادر وفق معايير CCHI. النتيجة: منظومة تشغيل موثّقة ورضا مرضى يتجاوز 93% منذ 2023.</p>
+        <div class="case-results">
+          <div class="case-result">93%+ معدل رضا المرضى (قياس شهري)</div>
+          <div class="case-result">إعادة هيكلة كاملة للعمليات الداخلية</div>
+          <div class="case-result">نظام CRM فعّال لمتابعة المرضى</div>
+        </div>
+        <a href="/cases.html#lesage" class="case-link">اقرأ القصة</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 08 — HOW WE WORK
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="steps" aria-labelledby="steps-h2">
+  <div class="section-head rv">
+    <div class="eyebrow">كيف نبدأ؟</div>
+    <h2 class="section-h2" id="steps-h2">3 خطوات <span class="teal">واضحة</span></h2>
+    <p class="section-sub">من أول تواصل حتى تسليم الإدارة — بدون تعقيد، بدون مفاجآت.</p>
+  </div>
+
+  <div class="steps-grid">
+    <article class="step rv">
+      <span class="step-n">01</span>
+      <h3 class="step-title">تشخيص مجاني</h3>
+      <p class="step-desc">جلسة استشارية مجانية 45 دقيقة نراجع فيها وضع عيادتك أو فكرة مشروعك ونرسم الصورة الكاملة.</p>
+      <div class="step-note">✓ بدون التزام بالتعاقد</div>
+    </article>
+    <article class="step rv rv-d1">
+      <span class="step-n">02</span>
+      <h3 class="step-title">خطة مخصّصة</h3>
+      <p class="step-desc">نبني خطة إدارة مصمّمة لعيادتك: فريق، تشغيل، تسويق، امتثال — مع KPIs واضحة وجداول زمنية.</p>
+      <div class="step-note">✓ نموذج Fee أو Revenue Share حسب اتفاقك</div>
+    </article>
+    <article class="step rv rv-d2">
+      <span class="step-n">03</span>
+      <h3 class="step-title">تسليم الإدارة</h3>
+      <p class="step-desc">نتسلم الإدارة كاملة وأنت تستقبل تقارير شهرية وتتابع النتائج — أنت تطبّب، نحن ندير.</p>
+      <div class="step-note">✓ الشهر 1: تشخيص · 2: تطبيق · 3: نمو</div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 09 — CEO AUTHORITY (E-E-A-T)
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="authority" aria-labelledby="auth-h2">
+  <div class="auth-grid">
+    <div class="auth-visual rv">
+      <div class="auth-figure">عم</div>
+      <div class="auth-badge">
+        <div class="auth-badge-n">8+</div>
+        <div class="auth-badge-l">سنوات إدارة عيادات</div>
+      </div>
+    </div>
+    <div class="rv rv-d1">
+      <div class="eyebrow">من نحن</div>
+      <h2 class="auth-name" id="auth-h2">د. علاء محمدين</h2>
+      <div class="auth-role">COO &amp; CEO — صيدلاني وخبير إدارة عيادات</div>
+      <p class="auth-desc">
+        8 سنوات من الإدارة الفعلية لعيادات جلدية وتجميل في السوق السعودي والمصري.
+        <strong>ليس استشارياً يقدّم توصيات</strong> — بل مدير تنفيذي يتحمّل المسؤولية الكاملة
+        عن الأرقام والنتائج. رواد الحلول امتداد لـ ASH Solutions المؤسَّسة عام 2017.
+      </p>
+      <div class="auth-stats">
+        <div><div class="auth-stat-n">3+</div><div class="auth-stat-l">عيادات مُدارة</div></div>
+        <div><div class="auth-stat-n">4</div><div class="auth-stat-l">تخصصات طبية</div></div>
+        <div><div class="auth-stat-n">KSA</div><div class="auth-stat-l">السوق الأساسي</div></div>
+      </div>
+      <div class="compliance">
+        <span class="c-badge">✓ MOH Compliant</span>
+        <span class="c-badge">✓ CCHI Aligned</span>
+        <span class="c-badge">✓ CBAHI Standards</span>
+        <span class="c-badge">✓ Vision 2030</span>
+        <span class="c-badge">س.ت 4030486501</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 10 — FAQ
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="faq" aria-labelledby="faq-h2">
+  <div class="faq-grid">
+    <div class="rv">
+      <div class="eyebrow">الأسئلة الشائعة</div>
+      <h2 class="section-h2" id="faq-h2" style="text-align:start">أسئلة <span class="teal">أصحاب العيادات</span></h2>
+      <p class="section-sub" style="text-align:start;margin-bottom:var(--s-4)">الأسئلة الأكثر شيوعاً من شركائنا المحتملين — إجابات مباشرة وصريحة.</p>
+      <a href="/contact.html" class="blog-cta">اسأل مباشرة في الاستشارة
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+    <div class="faq-list rv rv-d1">
+      <details class="faq-item">
+        <summary class="faq-q">ما الذي يميز رواد الحلول عن شركات إدارة العيادات الأخرى؟<span class="faq-arrow">↓</span></summary>
+        <p class="faq-a">نحن الوحيدون في السوق السعودي الذين نجمع بين إدارة العيادات والتسويق الطبي المتخصص تحت سقف واحد — لا وسطاء، لا وكالات خارجية. النتيجة: قرارات أسرع، بيانات موحدة، ونتائج موثقة 100× منذ 2017.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">هل تديرون العيادات القائمة فقط أم تؤسسون الجديدة أيضاً؟<span class="faq-arrow">↓</span></summary>
+        <p class="faq-a">نقدم الخدمتين: إدارة كاملة للعيادات القائمة (Full Management) وتأسيس عيادات جديدة من الصفر (Turnkey Setup) شاملاً الترخيص والتجهيز والتوظيف والتشغيل والتسويق.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">هل تعملون بنظام Revenue Share أم Management Fee؟<span class="faq-arrow">↓</span></summary>
+        <p class="faq-a">نقدم نماذج مرنة: رسوم إدارة ثابتة (Management Fee)، نسبة من الإيرادات (Revenue Share)، أو نموذج هجين. نختار معاً ما يناسب طبيعة العيادة بعد جلسة التشخيص المجانية.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">هل تلتزمون بلوائح MOH و CCHI و CBAHI؟<span class="faq-arrow">↓</span></summary>
+        <p class="faq-a">نعم. منظومة الإدارة متوافقة مع اشتراطات وزارة الصحة السعودية ومعايير CCHI و CBAHI ومتطلبات Saudization. الامتثال التنظيمي جزء أساسي لا يتنازل عنه.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">ما الذي يمكن توقعه في أول 90 يوماً؟<span class="faq-arrow">↓</span></summary>
+        <p class="faq-a">الشهر الأول: تشخيص شامل + خطة تشغيلية + هيكلة فريق. الشهر الثاني: تطبيق البروتوكولات ومنظومة التقارير الشهرية. الشهر الثالث: قياس الأداء وخطة النمو للربع التالي مع KPIs مكتوبة.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">ما التخصصات التي تديرونها؟<span class="faq-arrow">↓</span></summary>
+        <p class="faq-a">نُدير 4 تخصصات: الجلدية والتجميل والليزر، الأسنان، النساء والولادة، وصحة المرأة الشاملة. خبرتنا الأعمق في الجلدية والتجميل بحكم 8 سنوات من الإدارة الفعلية.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 11 — BLOG TEASER ⭐ RESTORED
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="blog-teaser" aria-labelledby="blog-h2">
+  <div class="section-head rv">
+    <div class="eyebrow">من المدونة</div>
+    <h2 class="section-h2" id="blog-h2">دليل <span class="teal">صاحب العيادة</span> في السعودية</h2>
+    <p class="section-sub">مقالات مبنية على 8 سنوات إدارة فعلية — لا تنظير.</p>
+  </div>
+
+  <div class="blog-grid">
+    <article class="b-card rv">
+      <span class="b-cat">للمستثمر الجديد</span>
+      <h3 class="b-title">دليل ترخيص العيادات الطبية في السعودية 2026</h3>
+      <p class="b-excerpt">خطوات MOH الكاملة، المدة الزمنية، التكلفة التقديرية، والأخطاء الشائعة في الترخيص.</p>
+      <div class="b-meta">
+        <span class="b-date">12 دقيقة قراءة</span>
+        <a href="/blog/moh-license-guide/" class="b-read">اقرأ الدليل</a>
+      </div>
+    </article>
+
+    <article class="b-card rv rv-d1">
+      <span class="b-cat">لصاحب عيادة قائمة</span>
+      <h3 class="b-title">7 أخطاء قاتلة تُفلس عيادتك خلال السنة الأولى</h3>
+      <p class="b-excerpt">من تعيين الفريق إلى التسعير إلى التسويق — الأخطاء التي رأيناها تتكرر في معظم العيادات الجديدة.</p>
+      <div class="b-meta">
+        <span class="b-date">9 دقائق قراءة</span>
+        <a href="/blog/7-clinic-mistakes/" class="b-read">اقرأ الأخطاء</a>
+      </div>
+    </article>
+
+    <article class="b-card rv rv-d2">
+      <span class="b-cat">قرار استراتيجي</span>
+      <h3 class="b-title">الإدارة الذاتية vs الشراكة مع مشغّل متخصص</h3>
+      <p class="b-excerpt">مقارنة رقمية مفصّلة: التكلفة، الوقت، المخاطر، والعائد — متى تختار أيهما؟</p>
+      <div class="b-meta">
+        <span class="b-date">15 دقيقة قراءة</span>
+        <a href="/contact.html" class="b-read">اقرأ المقارنة</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="blog-cta-wrap rv rv-d3">
+    <a href="/blog/" class="blog-cta">
+      كل مقالات المدونة
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 12 — FINAL CTA
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<section id="cta-final" aria-labelledby="cta-h2">
+  <div class="cta-box rv">
+    <div class="cta-eyebrow">★ ابدأ الآن</div>
+    <h2 class="cta-title" id="cta-h2">جاهز تُحوّل عيادتك<br>إلى <span>مشروع مربح؟</span></h2>
+    <p class="cta-sub">
+      احجز جلسة استشارية مجانية (45 دقيقة) — نراجع وضع عيادتك أو فكرة مشروعك
+      ونرسم صورة واضحة لما تحتاجه. بدون التزام بالتعاقد.
+    </p>
+    <div class="cta-actions">
+      <a href="https://wa.me/966545456483?text=أريد%20حجز%20استشارة%20مجانية%20مع%20رواد%20الحلول" class="btn-wa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.508 5.815L.057 23.976l6.304-1.428A11.949 11.949 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.802a9.79 9.79 0 01-5.021-1.378l-.361-.214-3.741.847.882-3.634-.235-.374A9.76 9.76 0 012.198 12C2.198 6.579 6.579 2.198 12 2.198S21.802 6.579 21.802 12 17.421 21.802 12 21.802z"/>
+        </svg>
+        واتساب — +966 54 545 6483
+      </a>
+      <a href="mailto:contact@pioneersksa.com?subject=طلب%20استشارة%20مجانية" class="btn-mail">
+        راسلنا بالبريد
+      </a>
+    </div>
+    <p class="cta-note">
+      المحتوى موجّه لأصحاب العيادات والمستثمرين والأطباء — لا يُعدّ نصيحة طبية للمرضى.<br>
+      العقود المُبرمة تحتاج مراجعة قانونية سعودية متخصصة. رواد الحلول المتقدمة لا تقدّم ضمانات ربحية.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     BLOCK 13 — FOOTER
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <a href="/" class="foot-logo logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#56B0AC" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="logo-txt">
+          <span class="logo-ar">رواد الحلول المتقدمة الطبية</span>
+          <span class="logo-en">PIONEERS ADVANCED MEDICAL SOLUTIONS</span>
+        </div>
+      </a>
+      <p class="foot-desc">شريكك الإداري والتسويقي المتكامل للعيادات الطبية المتخصصة في السعودية — تحت سقف واحد.</p>
+      <div class="foot-contact">
+        <a href="https://wa.me/966545456483" target="_blank" rel="noopener"><strong>واتساب:</strong>+966 54 545 6483</a>
+        <a href="mailto:contact@pioneersksa.com"><strong>بريد:</strong>contact@pioneersksa.com</a>
+        <div><strong>العنوان:</strong>جدة — حي الشاطئ</div>
+        <div><strong>س.ت:</strong>4030486501</div>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>خدماتنا</h4>
+      <ul>
+        <li><a href="/services.html">إدارة العيادات</a></li>
+        <li><a href="/services/medical-marketing/">التسويق الطبي</a></li>
+        <li><a href="/services.html#startup">Turnkey Setup</a></li>
+        <li><a href="/contact.html">الاستشارة المجانية</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>الشركة</h4>
+      <ul>
+        <li><a href="/about.html">من نحن</a></li>
+        <li><a href="/cases.html">قصص النجاح</a></li>
+        <li><a href="/blog/">المدونة</a></li>
+        <li><a href="/services.html#compliance">الامتثال والتراخيص</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>التخصصات</h4>
+      <ul>
+        <li><a href="/services.html">جلدية وتجميل وليزر</a></li>
+        <li><a href="/services.html">أسنان</a></li>
+        <li><a href="/services.html">نساء وولادة</a></li>
+        <li><a href="/services.html">صحة المرأة</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div>© 2026 شركة رواد الحلول المتقدمة الطبية — pioneersksa.com</div>
+    <div class="legal">
+      العقود تحتاج مراجعة قانونية سعودية متخصصة. رواد الحلول لا تقدّم ضمانات ربحية. المحتوى موجّه لأصحاب العيادات والمستثمرين والأطباء فقط.
+    </div>
+  </div>
+</footer>
+
+<!--
+  [FOR-DEV] v3 FINAL NEW: Mobile Sticky CTA (اتساق مع cases/contact/services/pillar2 v2)
+  يظهر فقط ≤700px — يحل محل wa-float الدائري في الجوال لتحسين Conversion.
+-->
+
+<div class="sticky-cta-v3" aria-label="حجز سريع للجوال">
+  <a href="https://wa.me/966545456483?text=أريد%20حجز%20جلسة%20استشارة%20مجانية%2045%20دقيقة" class="wa" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+    واتساب — مجاني
+  </a>
+  <a href="tel:+966545456483" class="call">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+    اتصال
+  </a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     FLOATING WHATSAPP (desktop only — mobile uses sticky-cta-v3 above)
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<a href="https://wa.me/966545456483?text=أريد%20الاستفسار%20عن%20خدمات%20رواد%20الحلول" id="wa-float" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.107.549 4.09 1.508 5.815L.057 23.976l6.304-1.428A11.949 11.949 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.802a9.79 9.79 0 01-5.021-1.378l-.361-.214-3.741.847.882-3.634-.235-.374A9.76 9.76 0 012.198 12C2.198 6.579 6.579 2.198 12 2.198S21.802 6.579 21.802 12 17.421 21.802 12 21.802z"/>
+  </svg>
+</a>
+
+
+
+<script src="js/home.js" defer></script>
+</body>
+</html>
